@@ -18,7 +18,7 @@ I wanted to give someone a year’s worth of small, personal reminders. With You
 
 Optional `From:` and `Emoji:` lines at the top of the file add a signature beneath each imported quote. The recipient sees the signature before importing and can adjust the mix anytime in Settings.
 
-The app also works on its own. It opens straight to one of 42 original quotes across 14 topics. Use the arrows to browse, tap the heart to keep a favorite, or come back to the day’s pick when you reopen the app.
+The app also works on its own. It opens straight to one of 420 original quotes across 14 topics. Use the arrows to browse, tap the heart to keep a favorite, or come back to the day’s pick when you reopen the app.
 
 ## Behind the motion
 
