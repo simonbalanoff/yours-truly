@@ -9,13 +9,18 @@
 /* Begin PBXBuildFile section */
 		20192E2051B13275C0DD41FD /* ReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2A479D647A468B93D891A8 /* ReadingTests.swift */; };
 		3B9489BD613E754286D59B7F /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A51374A9B94267F7139B885 /* Settings.swift */; };
+		42977A3D4424F03053E30EBB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 351DC4C6A371F01C59E327F8 /* Assets.xcassets */; };
 		4686116CE5329FED31F1B9CE /* Quotes-v1.json in Resources */ = {isa = PBXBuildFile; fileRef = 4A78B4776BCFAE4C55A1E6EB /* Quotes-v1.json */; };
 		501433ECDA9C1C03FA353817 /* OfflineFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD5D773E39158C8EC8B38C2B /* OfflineFlow.swift */; };
+		52530B2DAA6021AD33305347 /* DailyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 34B836F3AF7FAC87E4DBDBA3 /* DailyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7458AABB89B829E16AE8175D /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0F0F0AEC6800D638645EB8 /* Store.swift */; };
 		84A2C121AEDB527466488F15 /* Reading.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF47B8D98AD7C466214CF003 /* Reading.swift */; };
-		A1A2D51191E6E33BFCB43F74 /* Flow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */; };
+		8A004C865CA97E99CB6AC1EF /* DailyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1304A984F46FAC4106ABF76 /* DailyWidget.swift */; };
 		92823FDE468EE1B33A2CD118 /* ImportQuotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A0EA75400CDB9973094387 /* ImportQuotes.swift */; };
 		C0986DD82A7E2C4F8011ECE6 /* YoursTrulyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF184ACC6CC9633A414F922 /* YoursTrulyApp.swift */; };
+		D33AF6379C4BB905FEA06D13 /* Flow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40956285CABC50958F7A0A98 /* Flow.swift */; };
+		D3538225218FD1B6744DA25B /* DailyPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264E68447B3516662F7CC83F /* DailyPlan.swift */; };
+		FDE49648573A3AFE359369D1 /* DailyPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264E68447B3516662F7CC83F /* DailyPlan.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,6 +31,13 @@
 			remoteGlobalIDString = 649160AD0B4B754E9556102A;
 			remoteInfo = YoursTruly;
 		};
+		9B97E5F3998FA4B2B8500239 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 860ABD8D376ABB1589CCB7CC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EF22FFA757D297F15DED5044;
+			remoteInfo = DailyWidget;
+		};
 		FBC9765B2E7AFF0C6A4707FB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 860ABD8D376ABB1589CCB7CC /* Project object */;
@@ -35,17 +47,36 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		AAA2469CBD153FEAA5DE4378 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				52530B2DAA6021AD33305347 /* DailyWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		264E68447B3516662F7CC83F /* DailyPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyPlan.swift; sourceTree = "<group>"; };
+		34B836F3AF7FAC87E4DBDBA3 /* DailyWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DailyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		351DC4C6A371F01C59E327F8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3EF184ACC6CC9633A414F922 /* YoursTrulyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoursTrulyApp.swift; sourceTree = "<group>"; };
+		40956285CABC50958F7A0A98 /* Flow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flow.swift; sourceTree = "<group>"; };
 		4A78B4776BCFAE4C55A1E6EB /* Quotes-v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Quotes-v1.json"; sourceTree = "<group>"; };
 		5A51374A9B94267F7139B885 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		6B2464FEAA249A26B1E903DB /* YoursTrulyTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = YoursTrulyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flow.swift; sourceTree = "<group>"; };
-		D0A0EA75400CDB9973094387 /* ImportQuotes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportQuotes.swift; sourceTree = "<group>"; };
-		817A1AB693AC906AB4AED61E /* YoursTruly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YoursTruly.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		817A1AB693AC906AB4AED61E /* YoursTruly.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = YoursTruly.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F0F0F0AEC6800D638645EB8 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		BD5D773E39158C8EC8B38C2B /* OfflineFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineFlow.swift; sourceTree = "<group>"; };
+		C1304A984F46FAC4106ABF76 /* DailyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyWidget.swift; sourceTree = "<group>"; };
 		CF47B8D98AD7C466214CF003 /* Reading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reading.swift; sourceTree = "<group>"; };
+		D0A0EA75400CDB9973094387 /* ImportQuotes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportQuotes.swift; sourceTree = "<group>"; };
+		E3568AF9CCBAE13D33933053 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		FE2A479D647A468B93D891A8 /* ReadingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingTests.swift; sourceTree = "<group>"; };
 		FF1B6F70B89F02CAA27666BF /* YoursTrulyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = YoursTrulyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -54,8 +85,10 @@
 		1331C86ED0CC5C3B6F9BBA0D = {
 			isa = PBXGroup;
 			children = (
+				53A58B75F5A95F711761C9C6 /* Shared */,
 				7D7DE7C8B695C7845DC4C034 /* Tests */,
 				2C5777C8B5294646F33222FE /* UITests */,
+				F204E86C26F8650172CA21A6 /* Widget */,
 				A3341BBB2D0BCD9A8E1C526E /* YoursTruly */,
 				4D2A9D5398E8A2D19843821A /* Products */,
 			);
@@ -72,11 +105,20 @@
 		4D2A9D5398E8A2D19843821A /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				34B836F3AF7FAC87E4DBDBA3 /* DailyWidget.appex */,
 				817A1AB693AC906AB4AED61E /* YoursTruly.app */,
 				6B2464FEAA249A26B1E903DB /* YoursTrulyTests.xctest */,
 				FF1B6F70B89F02CAA27666BF /* YoursTrulyUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		53A58B75F5A95F711761C9C6 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				264E68447B3516662F7CC83F /* DailyPlan.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		7D7DE7C8B695C7845DC4C034 /* Tests */ = {
@@ -90,7 +132,8 @@
 		A3341BBB2D0BCD9A8E1C526E /* YoursTruly */ = {
 			isa = PBXGroup;
 			children = (
-				816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */,
+				351DC4C6A371F01C59E327F8 /* Assets.xcassets */,
+				40956285CABC50958F7A0A98 /* Flow.swift */,
 				D0A0EA75400CDB9973094387 /* ImportQuotes.swift */,
 				4A78B4776BCFAE4C55A1E6EB /* Quotes-v1.json */,
 				CF47B8D98AD7C466214CF003 /* Reading.swift */,
@@ -99,6 +142,15 @@
 				3EF184ACC6CC9633A414F922 /* YoursTrulyApp.swift */,
 			);
 			path = YoursTruly;
+			sourceTree = "<group>";
+		};
+		F204E86C26F8650172CA21A6 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				C1304A984F46FAC4106ABF76 /* DailyWidget.swift */,
+				E3568AF9CCBAE13D33933053 /* Info.plist */,
+			);
+			path = Widget;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -110,10 +162,12 @@
 			buildPhases = (
 				B582DAF58EB8C097CE52CA51 /* Sources */,
 				5261C7318F4C8A816F6BB8C8 /* Resources */,
+				AAA2469CBD153FEAA5DE4378 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				9DAC7263643423D77CEA0E9B /* PBXTargetDependency */,
 			);
 			name = YoursTruly;
 			packageProductDependencies = (
@@ -158,6 +212,23 @@
 			productReference = 6B2464FEAA249A26B1E903DB /* YoursTrulyTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		EF22FFA757D297F15DED5044 /* DailyWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 778A1C7BBFA123365B2682D8 /* Build configuration list for PBXNativeTarget "DailyWidget" */;
+			buildPhases = (
+				4E27339286DF9A7A62E02461 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DailyWidget;
+			packageProductDependencies = (
+			);
+			productName = DailyWidget;
+			productReference = 34B836F3AF7FAC87E4DBDBA3 /* DailyWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -167,8 +238,14 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					649160AD0B4B754E9556102A = {
+						DevelopmentTeam = DY9DQ262AY;
+					};
 					94BB6BF1E44539B9D8069765 = {
 						TestTargetID = 649160AD0B4B754E9556102A;
+					};
+					EF22FFA757D297F15DED5044 = {
+						DevelopmentTeam = DY9DQ262AY;
 					};
 				};
 			};
@@ -187,6 +264,7 @@
 			projectRoot = "";
 			targets = (
 				649160AD0B4B754E9556102A /* YoursTruly */,
+				EF22FFA757D297F15DED5044 /* DailyWidget */,
 				A37AA90AE3FFB64BB740D56D /* YoursTrulyTests */,
 				94BB6BF1E44539B9D8069765 /* YoursTrulyUITests */,
 			);
@@ -198,6 +276,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				42977A3D4424F03053E30EBB /* Assets.xcassets in Resources */,
 				4686116CE5329FED31F1B9CE /* Quotes-v1.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -213,11 +292,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4E27339286DF9A7A62E02461 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDE49648573A3AFE359369D1 /* DailyPlan.swift in Sources */,
+				8A004C865CA97E99CB6AC1EF /* DailyWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B582DAF58EB8C097CE52CA51 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1A2D51191E6E33BFCB43F74 /* Flow.swift in Sources */,
+				D3538225218FD1B6744DA25B /* DailyPlan.swift in Sources */,
+				D33AF6379C4BB905FEA06D13 /* Flow.swift in Sources */,
 				92823FDE468EE1B33A2CD118 /* ImportQuotes.swift in Sources */,
 				84A2C121AEDB527466488F15 /* Reading.swift in Sources */,
 				3B9489BD613E754286D59B7F /* Settings.swift in Sources */,
@@ -242,6 +331,11 @@
 			target = 649160AD0B4B754E9556102A /* YoursTruly */;
 			targetProxy = 25B88132EAA35B7874028154 /* PBXContainerItemProxy */;
 		};
+		9DAC7263643423D77CEA0E9B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EF22FFA757D297F15DED5044 /* DailyWidget */;
+			targetProxy = 9B97E5F3998FA4B2B8500239 /* PBXContainerItemProxy */;
+		};
 		F8324F8F6BD7BC22F785C281 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 649160AD0B4B754E9556102A /* YoursTruly */;
@@ -254,6 +348,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Shared/YoursTruly.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = DY9DQ262AY;
@@ -271,6 +366,27 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		1752B3BBF6B1D5DC2AABB25E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Shared/YoursTruly.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DY9DQ262AY;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.yourstruly.ios.daily;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 		357A786ACB75BA961657EAA2 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -352,6 +468,27 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YoursTruly.app/YoursTruly";
 			};
 			name = Debug;
+		};
+		5A40CF712B935232E647370B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Shared/YoursTruly.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DY9DQ262AY;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.yourstruly.ios.daily;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
 		};
 		B65EB2C2F9AC171E864A5A47 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -463,6 +600,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Shared/YoursTruly.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = DY9DQ262AY;
@@ -489,6 +627,15 @@
 			buildConfigurations = (
 				58CBBFDFA580334566343F52 /* Debug */,
 				E008BC34B4EC6064B85C6797 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		778A1C7BBFA123365B2682D8 /* Build configuration list for PBXNativeTarget "DailyWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1752B3BBF6B1D5DC2AABB25E /* Debug */,
+				5A40CF712B935232E647370B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

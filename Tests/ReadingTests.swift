@@ -58,6 +58,31 @@ final class ReadingTests: XCTestCase {
         XCTAssertFalse(reading.favorites.contains(id))
     }
 
+    func testWidgetAcrossMidnightAndSkippedDays() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "America/Chicago"))
+        let start = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 3, day: 7, hour: 23)))
+        var reading = Reading(preferences: Preferences(categories: ["Confidence"]))
+        let catalog = try Quote.catalog()
+        var rng = SystemRandomNumberGenerator()
+        reading.install(try QuotePack("From: Alex\nEmoji: ❤️\nFirst\nSecond"), percent: 50)
+        reading.refresh(catalog, at: start, calendar: calendar, random: &rng)
+        let data = try JSONEncoder().encode(XCTUnwrap(reading.widgetSchedule(catalog)))
+        let widget = try JSONDecoder().decode(WidgetSchedule.self, from: data)
+        for offset in [0, 1, 2, 3, 14, 45] {
+            let date = try XCTUnwrap(calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: start)))
+            reading.refresh(catalog, at: date, calendar: calendar, random: &rng)
+            let daily = try XCTUnwrap(reading.entries(catalog).first { $0.id == reading.daily })
+            _ = reading.draw(catalog, excluding: daily.id, random: &rng)
+            let quote = try XCTUnwrap(widget.quote(on: date, calendar: calendar))
+            XCTAssertEqual(quote.text, daily.text)
+            XCTAssertEqual(quote.signature, daily.label == "Confidence" ? nil : "From Alex ❤️")
+        }
+        reading.install(nil)
+        reading.refresh(catalog, at: start, calendar: calendar, random: &rng)
+        XCTAssertTrue(try XCTUnwrap(reading.widgetSchedule(catalog)).plan.personal.isEmpty)
+    }
+
     func testSignedMix() throws {
         let pack = try QuotePack("From: Alex\nEmoji: ❤️\n\nFirst\nSecond")
         XCTAssertEqual(pack.lines, ["First", "Second"])

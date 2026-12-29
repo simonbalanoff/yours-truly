@@ -10,14 +10,38 @@ targets:
   YoursTruly:
     type: application
     platform: iOS
-    sources: [YoursTruly]
+    sources: [YoursTruly, Shared/DailyPlan.swift]
+    dependencies:
+      - target: DailyWidget
     settings:
       DEVELOPMENT_TEAM: DY9DQ262AY
+      CODE_SIGN_ENTITLEMENTS: Shared/YoursTruly.entitlements
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       PRODUCT_BUNDLE_IDENTIFIER: local.yourstruly.ios
       INFOPLIST_KEY_CFBundleDisplayName: Yours Truly
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
       INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
       INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+      MARKETING_VERSION: 0.1.0
+      CURRENT_PROJECT_VERSION: 1
+  DailyWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared/DailyPlan.swift]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Yours Truly
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      DEVELOPMENT_TEAM: DY9DQ262AY
+      CODE_SIGN_ENTITLEMENTS: Shared/YoursTruly.entitlements
+      PRODUCT_BUNDLE_IDENTIFIER: local.yourstruly.ios.daily
+      APPLICATION_EXTENSION_API_ONLY: YES
+      SKIP_INSTALL: YES
       MARKETING_VERSION: 0.1.0
       CURRENT_PROJECT_VERSION: 1
   YoursTrulyTests:

@@ -114,6 +114,12 @@ struct Today: View {
             lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
         }
         .tint(contrast == .increased ? palette.ink : palette.accent)
+        .onOpenURL { url in
+            guard url.absoluteString == "yourstruly://daily" else { return }
+            panel = nil
+            store.refreshDay()
+            store.move(-store.index)
+        }
         .sheet(item: $panel) { selection in
             Group {
                 switch selection {

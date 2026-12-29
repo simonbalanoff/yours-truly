@@ -20,6 +20,8 @@ Optional `From:` and `Emoji:` lines at the top of the file add a signature benea
 
 The app also works on its own. It opens straight to one of 420 original quotes across 14 topics. Use the arrows to browse, tap the heart to keep a favorite, or come back to the day’s pick when you reopen the app.
 
+Add the Daily Quote widget below the Lock Screen clock to see the same daily pick, including its signature when provided. Tap it to read the full quote.
+
 ## Behind the motion
 
 Drag in any direction and the colors curl around your finger, then slowly settle. The words stay still. The three palettes above are Rose, Indigo, and Sage. Each has a [dark appearance](showcase/night.png).

@@ -109,7 +109,7 @@ struct Reading: Codable {
     var imported: [Entry]?
     private var showImported: Bool?
     private var importPercent: Int?
-    private var dailySlots: [Bool]?
+    private var plan: DailyPlan?
     private var browseSlots: [Bool]?
     var favorites: Set<String> = []
     var daily: String?
@@ -130,7 +130,7 @@ struct Reading: Codable {
     mutating func setMix(_ percent: Int) {
         importPercent = percent
         showImported = percent > 0
-        dailySlots = nil
+        plan = nil
         browseSlots = nil
     }
 
@@ -158,25 +158,42 @@ struct Reading: Codable {
 
     mutating func refresh<R: RandomNumberGenerator>(_ catalog: [Quote], at date: Date, calendar: Calendar, random: inout R) {
         let today = calendar.dateComponents([.era, .year, .month, .day], from: date)
-        let ids = eligible(catalog)
-        if day == today, let daily, ids.contains(daily) { return }
+        let originals = percentage == 100 ? [] : catalog.filter(preferences.allows).map(\.id)
+        let personal = usingImport ? imported?.map(\.id) ?? [] : []
+        if plan == nil || Set(plan?.originals ?? []) != Set(originals) || Set(plan?.personal ?? []) != Set(personal) {
+            plan = DailyPlan(start: today, originals: originals, personal: personal, percent: percentage,
+                             keeping: day == today ? daily : nil, random: &random)
+        }
         day = today
-        daily = draw(catalog, excluding: daily, dailyPick: true, random: &random)
+        daily = plan?.id(on: date, calendar: calendar)
+        if let daily { used.insert(daily) }
     }
 
-    mutating func draw<R: RandomNumberGenerator>(_ catalog: [Quote], excluding current: String?, dailyPick: Bool = false, random: inout R) -> String? {
+    func widgetSchedule(_ catalog: [Quote]) -> WidgetSchedule? {
+        guard let plan else { return nil }
+        let ids = Set(plan.originals + plan.personal)
+        let personal = Set(plan.personal)
+        var quotes: [String: WidgetQuote] = [:]
+        for entry in entries(catalog) where ids.contains(entry.id) {
+            let signed = personal.contains(entry.id) && entry.label != "For you"
+            quotes[entry.id] = WidgetQuote(text: String(entry.text.prefix(180)), signature: signed ? entry.label : nil)
+        }
+        return WidgetSchedule(plan: plan, quotes: quotes)
+    }
+
+    mutating func draw<R: RandomNumberGenerator>(_ catalog: [Quote], excluding current: String?, random: inout R) -> String? {
         let builtIn = percentage == 100 ? [] : catalog.filter(preferences.allows).map(\.id)
         let personal = usingImport ? imported?.map(\.id) ?? [] : []
         guard !builtIn.isEmpty || !personal.isEmpty else { return nil }
 
         var useImport = builtIn.isEmpty
         if !builtIn.isEmpty && !personal.isEmpty {
-            var slots = (dailyPick ? dailySlots : browseSlots) ?? []
+            var slots = browseSlots ?? []
             if slots.isEmpty {
                 slots = (0..<4).map { $0 * 25 < percentage }.shuffled(using: &random)
             }
             useImport = slots.removeLast()
-            if dailyPick { dailySlots = slots } else { browseSlots = slots }
+            browseSlots = slots
         }
         let pool = useImport ? personal : builtIn
         var choices = pool.filter { !used.contains($0) }

@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 protocol Repository {
     func read() throws -> Reading?
@@ -53,6 +54,7 @@ final class Store: ObservableObject {
     private(set) var catalog: [Quote] = []
     private let repository: Repository
     private let now: () -> Date
+    private var publishedSchedule: WidgetSchedule?
     private var random = SystemRandomNumberGenerator()
     var categories: [String] { Set(catalog.map(\.primaryCategory)).sorted() }
     var entries: [Entry] { reading.entries(catalog) }
@@ -92,11 +94,35 @@ final class Store: ObservableObject {
         let reset = next.day != reading.day || next.daily != reading.daily || trail.isEmpty ||
             next.eligible(catalog) != reading.eligible(catalog)
         guard commit(next) else { return false }
+        publishWidget()
         if reset {
             trail = [next.daily].compactMap { $0 }
             index = 0
         }
         return true
+    }
+
+    private func publishWidget() {
+        guard ProcessInfo.processInfo.environment["YT_TEST_STORE"] == nil,
+              let schedule = reading.widgetSchedule(catalog), schedule != publishedSchedule,
+              var url = WidgetSchedule.file else { return }
+        do {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .sortedKeys
+            let data = try encoder.encode(schedule)
+            if (try? Data(contentsOf: url)) != data {
+                try data.write(to: url, options: [.atomic, .completeFileProtection])
+                var attributes = URLResourceValues()
+                attributes.isExcludedFromBackup = true
+                try url.setResourceValues(attributes)
+                WidgetCenter.shared.reloadTimelines(ofKind: WidgetSchedule.kind)
+            }
+            publishedSchedule = schedule
+        } catch {
+            try? FileManager.default.removeItem(at: url)
+            publishedSchedule = nil
+            WidgetCenter.shared.reloadTimelines(ofKind: WidgetSchedule.kind)
+        }
     }
 
     private func commit(_ next: Reading) -> Bool {
