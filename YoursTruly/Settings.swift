@@ -28,7 +28,7 @@ private struct ThemePicker: View {
     var body: some View {
         let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 14)) : AnyLayout(HStackLayout(spacing: 12))
         layout {
-            ForEach(["Rose", "Sage", "Indigo"], id: \.self) { name in
+            ForEach(["Indigo", "Sage", "Rose"], id: \.self) { name in
                 let palette = Palette(theme: name, dark: scheme == .dark)
                 let selected = store.reading.preferences.theme == name
                 Button {

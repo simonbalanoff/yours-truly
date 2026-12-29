@@ -98,7 +98,7 @@ struct Entry: Identifiable, Codable {
 
 struct Preferences: Codable, Equatable {
     var categories: Set<String>
-    var theme = "Rose"
+    var theme = "Indigo"
     func allows(_ quote: Quote) -> Bool {
         !categories.isDisjoint(with: quote.categories)
     }
