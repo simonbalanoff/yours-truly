@@ -94,6 +94,7 @@ struct Today: View {
             }
             .foregroundStyle(palette.ink)
             .frame(width: area.size.width, height: area.size.height)
+            .contentShape(Rectangle())
             .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { value in
                 if !reduceMotion && !lowPower { input.touch(value.location, in: area.size) }
             })
@@ -154,10 +155,7 @@ struct Today: View {
         ViewThatFits(in: .vertical) {
             words(item)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxHeight: .infinity)
-                .frame(maxWidth: .infinity)
-                .contentShape(Rectangle())
-                .modifier(QuoteSwipe(advance: advance))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             ScrollView {
                 words(item)
             }
@@ -241,31 +239,5 @@ struct Favorite: View {
         }
         .sensoryFeedback(.selection, trigger: feedback) { _, _ in large && !reduceMotion }
         .accessibilityLabel(saved ? "Remove favorite" : "Save favorite")
-    }
-}
-
-
-private struct QuoteSwipe: ViewModifier {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let advance: (Int) -> Void
-    @GestureState(resetTransaction: Transaction(animation: .smooth(duration: 0.2))) private var drag: CGFloat = 0
-
-    func body(content: Content) -> some View {
-        content.offset(y: drag).gesture(swipe)
-    }
-
-    private var swipe: some Gesture {
-        DragGesture(minimumDistance: 12)
-            .updating($drag) { value, state, transaction in
-                guard !reduceMotion, abs(value.translation.height) > abs(value.translation.width) else { return }
-                transaction.animation = .interactiveSpring()
-                state = max(-42, min(42, value.translation.height * 0.28))
-            }
-            .onEnded { value in
-                let delta = value.translation
-                guard abs(delta.height) > abs(delta.width),
-                      abs(delta.height) > 46 || abs(value.predictedEndTranslation.height) > 130 else { return }
-                advance(delta.height < 0 ? 1 : -1)
-            }
     }
 }

@@ -12,8 +12,13 @@ final class OfflineFlow: XCTestCase {
         let first = quote.label
         app.buttons["Save favorite"].tap()
         quote.swipeUp()
+        XCTAssertEqual(quote.label, first)
+        app.buttons["Next quote"].tap()
         let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", first), object: quote)
         wait(for: [changed], timeout: 3)
+        let second = quote.label
+        quote.swipeDown()
+        XCTAssertEqual(quote.label, second)
 
         app.terminate()
         app.launch()
@@ -24,7 +29,12 @@ final class OfflineFlow: XCTestCase {
         app.buttons["Done"].tap()
         app.buttons["Settings"].tap()
         app.buttons["Topics"].tap()
-        XCTAssertTrue(app.buttons["Select all"].waitForExistence(timeout: 3))
+        app.buttons["Clear all"].tap()
+        app.buttons["Confidence"].tap()
+        app.buttons["applyTopics"].tap()
+        app.buttons["Import quotes"].tap()
+        XCTAssertTrue(app.buttons["Choose file"].waitForExistence(timeout: 3))
+        app.buttons["Back to settings"].tap()
         app.buttons["Done"].tap()
         XCTAssertTrue(quote.waitForExistence(timeout: 3))
     }

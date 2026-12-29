@@ -45,15 +45,36 @@ final class ReadingTests: XCTestCase {
         var reading = Reading(preferences: Preferences(categories: ["Confidence"]))
         let quotes = try Quote.catalog()
         let original = reading.eligible(quotes)
-        reading.install(pack.lines)
+        reading.install(pack)
         let id = try XCTUnwrap(reading.imported?.first?.id)
         XCTAssertTrue(reading.eligible(quotes).contains(id))
         reading.favorites.insert(id)
-        reading.install(pack.lines)
+        reading.install(pack)
         XCTAssertTrue(reading.favorites.contains(id))
-        reading.showImported = false
+        reading.setMix(0)
         XCTAssertEqual(reading.eligible(quotes), original)
-        reading.install([])
+        reading.install(nil)
         XCTAssertFalse(reading.favorites.contains(id))
+    }
+
+    func testSignedMix() throws {
+        let pack = try QuotePack("From: Alex\nEmoji: ❤️\n\nFirst\nSecond")
+        XCTAssertEqual(pack.lines, ["First", "Second"])
+        XCTAssertThrowsError(try QuotePack("Emoji: invalid\nFirst"))
+        let quotes = try Quote.catalog()
+        var reading = Reading(preferences: Preferences(categories: ["Confidence"]))
+        var rng = SystemRandomNumberGenerator()
+        for percent in [0, 25, 50, 75, 100] {
+            reading.install(pack, percent: percent)
+            XCTAssertEqual(reading.imported?.first?.label, "From Alex ❤️")
+            let ids = Set(try XCTUnwrap(reading.imported).map(\.id))
+            var hits = 0
+            for _ in 0..<4 {
+                let pick = try XCTUnwrap(reading.draw(quotes, excluding: nil, random: &rng))
+                if ids.contains(pick) { hits += 1 }
+                reading = try JSONDecoder().decode(Reading.self, from: JSONEncoder().encode(reading))
+            }
+            XCTAssertEqual(hits, percent / 25)
+        }
     }
 }

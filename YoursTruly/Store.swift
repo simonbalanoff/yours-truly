@@ -115,7 +115,7 @@ final class Store: ObservableObject {
             index += step
         } else if step == 1 {
             var next = reading
-            guard let id = next.draw(next.eligible(catalog), excluding: current?.id, random: &random),
+            guard let id = next.draw(catalog, excluding: current?.id, random: &random),
                   commit(next) else { return }
             trail.append(id)
             index += 1

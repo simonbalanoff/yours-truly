@@ -5,7 +5,7 @@
 <p align="center">
   <img src="showcase/rose.png" width="30%" alt="Rose theme showing the quote Give the next ten minutes to something you want to exist.">
   &nbsp;
-  <img src="showcase/indigo.gif" width="30%" alt="In the Indigo theme, a drag stirs the color, a swipe advances to a new quote, and a tap saves it.">
+  <img src="showcase/indigo.gif" width="30%" alt="The Indigo background swirls as the reader browses and saves a quote.">
   &nbsp;
   <img src="showcase/sage.png" width="30%" alt="Sage theme with a saved quote about noticing a good minute in a complicated week.">
 </p>
@@ -16,11 +16,11 @@
 
 I wanted to give someone a year’s worth of small, personal reminders. With Yours Truly, you can write them in a text file, one per line, and give it to someone you care about. They import it once and get a fresh pick each morning.
 
-The app also works on its own. It opens straight to one of 42 original quotes across 14 topics. Swipe up to browse, tap the heart to keep a favorite, or come back to the day’s pick when you reopen the app.
+The app also works on its own. It opens straight to one of 42 original quotes across 14 topics. Use the arrows to browse, tap the heart to keep a favorite, or come back to the day’s pick when you reopen the app.
 
 ## Behind the motion
 
-Drag sideways and the colors curl around your finger, then slowly settle. The words stay still. The three palettes above are Rose, Indigo, and Sage. Each has a [dark appearance](showcase/night.png).
+Drag in any direction and the colors curl around your finger, then slowly settle. The words stay still. The three palettes above are Rose, Indigo, and Sage. Each has a [dark appearance](showcase/night.png).
 
 I adapted the WebGL ribbon shader from my Apple Wrapped project into a native Metal simulation. Two small textures pass motion and dye back and forth on a 144 × 288 grid. SwiftUI draws the text separately at full resolution, so the letters stay sharp as the colors move underneath.
 
