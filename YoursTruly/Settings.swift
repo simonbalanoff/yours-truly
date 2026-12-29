@@ -252,6 +252,7 @@ private struct MixPicker: View {
     @Binding var percent: Int
     let signature: String?
     let count: Int
+    var reviewing = false
 
     private var explanation: String {
         if percent == 100 { return "Only imported quotes will appear." }
@@ -270,7 +271,7 @@ private struct MixPicker: View {
                     .privacySensitive()
                     .redacted(reason: phase == .active ? [] : .privacy)
             }
-            Text("\(count) imported \(count == 1 ? "quote" : "quotes")")
+            Text("\(count) \(count == 1 ? "quote" : "quotes") \(reviewing ? "ready to import" : "imported")")
                 .font(.subheadline).foregroundStyle(.secondary)
             Divider()
             let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
@@ -292,6 +293,187 @@ private struct MixPicker: View {
     }
 }
 
+private struct Letter: View {
+    @Environment(\.colorScheme) private var scheme
+    let palette: Palette
+    let opened: Bool
+
+    var body: some View {
+        let colors = palette.pigments
+        let paper = Color(rgb: 0xFFFCF7)
+        let ink = Color(rgb: colors.0)
+        let fold = RoundedRectangle(cornerRadius: 10)
+        ZStack {
+            Path { path in
+                path.move(to: CGPoint(x: 0, y: 69))
+                path.addLine(to: CGPoint(x: 85, y: 13))
+                path.addQuadCurve(to: CGPoint(x: 103, y: 13), control: CGPoint(x: 94, y: 7))
+                path.addLine(to: CGPoint(x: 188, y: 69))
+                path.closeSubpath()
+            }
+            .fill(palette.gradient)
+            fold.fill(palette.gradient)
+                .frame(height: 108).offset(y: 34)
+            VStack(spacing: 9) {
+                Image(systemName: "heart.fill")
+                    .font(.system(size: 19))
+                    .foregroundStyle(ink.gradient)
+                    .padding(.bottom, 3)
+                ForEach([102, 86, 62], id: \.self) { length in
+                    Capsule().fill(ink.opacity(0.24))
+                        .frame(width: CGFloat(length), height: 3)
+                }
+            }
+            .frame(width: 148, height: 124, alignment: .top)
+            .padding(.top, 18)
+            .background(paper, in: RoundedRectangle(cornerRadius: 9))
+            .shadow(color: .black.opacity(0.09), radius: 8, y: 3)
+            .rotationEffect(.degrees(opened ? -5 : 0))
+            .offset(y: opened ? -12 : 9)
+            ZStack {
+                Path { path in
+                    path.move(to: .zero)
+                    path.addLine(to: CGPoint(x: 188, y: 108))
+                    path.addLine(to: CGPoint(x: 0, y: 108))
+                    path.closeSubpath()
+                }
+                .fill(.white.opacity(0.54))
+                Path { path in
+                    path.move(to: CGPoint(x: 188, y: 0))
+                    path.addLine(to: CGPoint(x: 0, y: 108))
+                    path.addLine(to: CGPoint(x: 188, y: 108))
+                    path.closeSubpath()
+                }
+                .fill(.white.opacity(0.36))
+                let front = Path { path in
+                    path.move(to: CGPoint(x: -4, y: 108))
+                    path.addLine(to: CGPoint(x: 84, y: 49))
+                    path.addQuadCurve(to: CGPoint(x: 104, y: 49), control: CGPoint(x: 94, y: 42))
+                    path.addLine(to: CGPoint(x: 192, y: 108))
+                    path.closeSubpath()
+                }
+                front.fill(palette.gradient)
+                    .overlay(front.fill(.white.opacity(0.46)))
+                    .shadow(color: .black.opacity(0.09), radius: 3, y: -1)
+            }
+            .frame(height: 108)
+            .clipShape(fold)
+            .offset(y: 34)
+        }
+        .frame(width: 188, height: 176)
+        .shadow(color: ink.opacity(scheme == .dark ? 0.13 : 0.21), radius: 18, y: 12)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct ImportIntro: View {
+    @EnvironmentObject private var store: Store
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var opened = false
+    @State private var help = false
+    let loading: Bool
+    let choose: () -> Void
+
+    var body: some View {
+        let palette = Palette(theme: store.reading.preferences.theme, dark: scheme == .dark)
+        GeometryReader { bounds in
+            let compact = bounds.size.height < 570 || type.isAccessibilitySize
+            ScrollView {
+                VStack(spacing: 0) {
+                    Spacer(minLength: 12)
+                    Letter(palette: palette, opened: opened || reduceMotion)
+                        .scaleEffect(compact ? 0.62 : 0.88)
+                        .frame(height: compact ? 114 : 166)
+                        .padding(.bottom, compact ? 22 : 36)
+                    Text("Import quotes")
+                        .font(.system(.largeTitle, design: .serif))
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Choose a text file with one quote per line. You can review it before saving.")
+                        .font(.body)
+                        .foregroundStyle(palette.ink.opacity(0.76))
+                        .lineSpacing(4)
+                        .frame(maxWidth: 315)
+                        .padding(.top, 12)
+                    Spacer(minLength: compact ? 24 : 38)
+                    Button(action: choose) {
+                        HStack(spacing: 10) {
+                            if loading {
+                                ProgressView().tint(palette.paper)
+                            } else {
+                                Image(systemName: "folder")
+                            }
+                            Text(loading ? "Reading file…" : "Choose file")
+                        }
+                        .font(.headline)
+                        .foregroundStyle(palette.paper)
+                        .padding(.horizontal, 18)
+                        .frame(maxWidth: 320, minHeight: 56)
+                        .background(palette.accent, in: Capsule())
+                        .contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(loading)
+                    .accessibilityLabel(loading ? "Reading file" : "Choose file")
+                    .accessibilityHint("Opens Files to choose a text file.")
+                    Button {
+                        help = true
+                    } label: {
+                        Label("How to sign your quotes", systemImage: "signature")
+                            .font(.subheadline.weight(.medium))
+                            .frame(minHeight: 48)
+                    }
+                    .padding(.top, 6)
+                    .popover(isPresented: $help) {
+                        SignatureHelp()
+                            .presentationDetents([.medium, .large])
+                            .presentationDragIndicator(.visible)
+                    }
+                    Spacer(minLength: 12)
+                }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, minHeight: bounds.size.height)
+                .padding(.horizontal, 24)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .onAppear {
+            if !reduceMotion { withAnimation(.smooth(duration: 0.55)) { opened = true } }
+        }
+    }
+}
+
+private struct SignatureHelp: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                Text("Sign your quotes")
+                    .font(.system(.title, design: .serif))
+                    .accessibilityAddTraits(.isHeader)
+                Text("Add either line or both at the top of your text file. Your signature will appear beneath every quote in the collection.")
+                    .lineSpacing(3)
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("**From:** followed by your name")
+                    Divider()
+                    Text("**Emoji:** followed by one emoji")
+                }
+                .padding(18)
+                .background(.background.opacity(0.75), in: RoundedRectangle(cornerRadius: 18))
+                Text("Start your quotes on the next line.")
+                    .foregroundStyle(.secondary)
+            }
+            .padding(24).padding(.top, 10)
+        }
+        .safeAreaInset(edge: .bottom) {
+            PrimaryAction(title: "Done") { dismiss() }
+        }
+        .background(Paper())
+    }
+}
+
 private struct ImportQuotes: View {
     @EnvironmentObject private var store: Store
     @State private var picking = false
@@ -304,33 +486,38 @@ private struct ImportQuotes: View {
     let finish: () -> Void
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Text(review == nil ? "Import quotes" : "Review collection")
-                    .font(.system(.largeTitle, design: .serif)).accessibilityAddTraits(.isHeader)
-                if let review {
-                    Label(filename, systemImage: "doc.plaintext")
-                        .lineLimit(2).truncationMode(.middle)
-                        .font(.subheadline.weight(.medium)).foregroundStyle(.tint)
-                        .privacySensitive()
-                        .redacted(reason: phase == .active ? [] : .privacy)
-                    summary(review)
-                } else {
-                    filePicker
-                    DisclosureGroup("How to sign your quotes") {
-                        Text("At the top of the file, put a name after **From:** and an emoji after **Emoji:** on separate lines. Both are optional.")
-                            .font(.subheadline)
-                            .lineSpacing(4)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 10)
+        Group {
+            if let review {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Text("Review collection")
+                            .font(.system(.largeTitle, design: .serif))
+                            .accessibilityAddTraits(.isHeader)
+                        HStack(spacing: 12) {
+                            Image(systemName: "doc.plaintext")
+                                .foregroundStyle(.tint)
+                                .frame(width: 40, height: 40)
+                                .background(.tint.opacity(0.08), in: Circle())
+                            Text(filename)
+                                .font(.subheadline.weight(.medium))
+                                .lineLimit(2).truncationMode(.middle)
+                                .privacySensitive()
+                                .redacted(reason: phase == .active ? [] : .privacy)
+                            Spacer()
+                            Button("Change") { picking = true }
+                                .font(.subheadline.weight(.semibold))
+                                .frame(minHeight: 44)
+                                .accessibilityLabel("Choose another file")
+                        }
+                        summary(review)
                     }
-                    .font(.body.weight(.medium))
-                    .padding(.horizontal, 4)
-                    .frame(minHeight: 44)
+                    .padding(.horizontal, 22)
+                    .padding(.bottom, 16)
                 }
+                .scrollBounceBehavior(.basedOnSize)
+            } else {
+                ImportIntro(loading: loading) { picking = true }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 22)
         }
         .fileImporter(isPresented: $picking, allowedContentTypes: [.plainText]) { result in
             guard case let .success(url) = result else {
@@ -364,8 +551,9 @@ private struct ImportQuotes: View {
         }
         Label("Saved only on this device", systemImage: "lock")
             .font(.footnote)
-            .foregroundStyle(.secondary)
-            .padding(.vertical, 14)
+            .foregroundStyle(.primary.opacity(0.65))
+            .padding(.top, 4)
+            .padding(.bottom, 14)
     }
 
     private var filePicker: some View {
@@ -409,7 +597,7 @@ private struct ImportQuotes: View {
         let removed = (store.reading.imported ?? []).filter {
             store.reading.favorites.contains($0.id) && !lines.contains($0.text)
         }.count
-        MixPicker(percent: $percent, signature: pack.signature, count: pack.lines.count)
+        MixPicker(percent: $percent, signature: pack.signature, count: pack.lines.count, reviewing: true)
         if pack.skipped > 0 {
             LabeledContent("Duplicate or too long", value: "\(pack.skipped) skipped")
                 .font(.subheadline)
@@ -422,7 +610,6 @@ private struct ImportQuotes: View {
                     .foregroundStyle(.red)
             }
         }
-        Button("Choose another file") { picking = true }.frame(minHeight: 44)
     }
 }
 
