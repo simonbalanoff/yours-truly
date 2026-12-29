@@ -188,6 +188,7 @@ struct ImportQuotes: View {
     @State private var loading = false
     @State private var problem: String?
     @State private var percent = 50
+    @State private var removing = false
     let finish: () -> Void
 
     var body: some View {
@@ -221,6 +222,8 @@ struct ImportQuotes: View {
                     .padding(.bottom, 16)
                 }
                 .scrollBounceBehavior(.basedOnSize)
+            } else if let imported = store.reading.imported {
+                collection(imported)
             } else {
                 ImportIntro(loading: loading) { picking = true }
             }
@@ -260,6 +263,63 @@ struct ImportQuotes: View {
             .foregroundStyle(.primary.opacity(0.65))
             .padding(.top, 4)
             .padding(.bottom, 14)
+    }
+
+    private func collection(_ entries: [Entry]) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                HStack {
+                    Text("Collection")
+                        .font(.system(.largeTitle, design: .serif))
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    Button(role: .destructive) {
+                        removing = true
+                    } label: {
+                        Image(systemName: "trash")
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .tint(.red)
+                    .disabled(loading)
+                    .accessibilityLabel("Remove collection")
+                    .confirmationDialog("Remove this collection?", isPresented: $removing, titleVisibility: .visible) {
+                        Button("Remove collection", role: .destructive) {
+                            if store.update({ $0.install(nil) }) { finish() }
+                        }
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        Text("This removes the imported quotes and their favorites from Yours Truly. Your original file stays in Files.")
+                    }
+                }
+                MixPicker(percent: Binding(get: { store.reading.percentage }, set: { value in
+                    store.update { $0.setMix(value) }
+                }), signature: entries.first?.label, count: entries.count)
+                Button {
+                    picking = true
+                } label: {
+                    Label(loading ? "Reading file…" : "Replace collection", systemImage: "arrow.triangle.2.circlepath")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .disabled(loading)
+                LazyVStack(alignment: .leading, spacing: 16) {
+                    ForEach(entries) { entry in
+                        Divider()
+                        Text(verbatim: entry.text)
+                            .font(.system(.title3, design: .serif))
+                            .lineSpacing(3)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .privacySensitive()
+                .redacted(reason: phase == .active ? [] : .privacy)
+            }
+            .padding(.horizontal, 22)
+            .padding(.bottom, 18)
+        }
     }
 
     @ViewBuilder

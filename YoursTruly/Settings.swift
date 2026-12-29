@@ -88,7 +88,6 @@ struct SettingsScreen: View {
     private enum Page { case settings, topics, collection }
     @EnvironmentObject private var store: Store
     @State private var page = Page.settings
-    @State private var removing = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -132,24 +131,20 @@ struct SettingsScreen: View {
                             page = .topics
                         }
                         Divider().padding(.leading, 72)
-                        SettingsRow(title: reading.imported == nil ? "Import quotes" : "Replace collection",
-                                    detail: reading.imported == nil ? "Choose a text file from Files" : "Review a new file before replacing",
-                                    symbol: "doc.badge.plus") {
-                            page = .collection
+                        if let imported = reading.imported {
+                            let count = imported.count
+                            let status = reading.usingImport ? "\(paused ? 100 : reading.percentage)% of picks" : "Paused"
+                            SettingsRow(title: "Collection", detail: "\(count) \(count == 1 ? "quote" : "quotes") · \(status)",
+                                        symbol: "rectangle.stack") {
+                                page = .collection
+                            }
+                        } else {
+                            SettingsRow(title: "Import quotes", detail: "Choose a text file from Files", symbol: "doc.badge.plus") {
+                                page = .collection
+                            }
                         }
                     }
                     .background(.background.opacity(0.78), in: RoundedRectangle(cornerRadius: 24))
-                    if let imported = reading.imported {
-                        MixPicker(percent: Binding(get: { store.reading.percentage }, set: { value in
-                            store.update { $0.setMix(value) }
-                        }), signature: imported.first?.label, count: imported.count)
-                        Button("Remove collection", role: .destructive) { removing = true }
-                            .font(.subheadline).frame(minHeight: 44)
-                            .alert("Remove imported quotes and their favorites?", isPresented: $removing) {
-                                Button("Remove", role: .destructive) { store.update { $0.install(nil) } }
-                                Button("Cancel", role: .cancel) {}
-                            } message: { Text("Your original file will stay in Files.") }
-                    }
                 }
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Color").font(.system(.title2, design: .serif))
@@ -194,7 +189,7 @@ private struct Topics: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Topics").font(.system(.largeTitle, design: .serif)).accessibilityAddTraits(.isHeader)
-                Text(store.reading.percentage == 100 ? "Your mix is all imported. Lower the imported share in Settings to include these topics." : "Choose what you’d like to read each day.")
+                Text(store.reading.percentage == 100 ? "Your mix is all imported. Lower the imported share in Collection to include these topics." : "Choose what you’d like to read each day.")
                     .foregroundStyle(.secondary)
                 HStack {
                     Text("\(selection.count) of \(names.count) selected").foregroundStyle(.secondary)
