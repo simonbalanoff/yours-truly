@@ -1,5 +1,27 @@
 import SwiftUI
 
+struct PanelMotion: DynamicProperty {
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.layoutDirection) private var direction
+
+    var page: Animation {
+        reduced ? .easeOut(duration: 0.12) : .smooth(duration: 0.26)
+    }
+
+    var selection: Animation? {
+        reduced ? nil : .easeInOut(duration: 0.18)
+    }
+
+    var count: ContentTransition {
+        reduced ? .identity : .numericText()
+    }
+
+    func slide(_ distance: CGFloat) -> AnyTransition {
+        guard !reduced else { return .opacity }
+        return .offset(x: direction == .rightToLeft ? -distance : distance).combined(with: .opacity)
+    }
+}
+
 private struct PanelHeader: View {
     @Environment(\.dismiss) private var dismiss
     let title: String
@@ -88,29 +110,39 @@ struct SettingsScreen: View {
     private enum Page { case settings, topics, collection }
     @EnvironmentObject private var store: Store
     @State private var page = Page.settings
+    private var motion = PanelMotion()
 
     var body: some View {
-        VStack(spacing: 0) {
+        ZStack {
             if page == .settings {
-                PanelHeader(title: "Settings")
-                overview
+                VStack(spacing: 0) {
+                    PanelHeader(title: "Settings")
+                    overview
+                }
+                .transition(motion.slide(-14))
             } else {
-                HStack {
-                    Button("Settings", systemImage: "chevron.left") { page = .settings }
-                        .accessibilityLabel("Back to settings")
-                        .frame(minHeight: 44)
-                    Spacer()
+                VStack(spacing: 0) {
+                    HStack {
+                        Button("Settings", systemImage: "chevron.left") { page = .settings }
+                            .accessibilityLabel("Back to settings")
+                            .frame(minHeight: 44)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 22)
+                    .padding(.top, 14)
+                    if page == .topics {
+                        Topics(selection: store.reading.preferences.categories) { page = .settings }
+                    } else {
+                        ImportQuotes { page = .settings }
+                    }
                 }
-                .padding(.horizontal, 22)
-                .padding(.top, 14)
-                if page == .topics {
-                    Topics(selection: store.reading.preferences.categories) { page = .settings }
-                } else {
-                    ImportQuotes { page = .settings }
-                }
+                .transition(motion.slide(26))
             }
         }
+        .clipped()
+        .animation(motion.page, value: page)
         .background(Paper())
+        .animation(motion.selection, value: store.reading.preferences.theme)
         .alert("Couldn’t save changes", isPresented: $store.saveError) {
             Button("OK") {}
         } message: { Text("Check available storage and try again.") }
@@ -179,6 +211,7 @@ struct PrimaryAction: View {
 private struct Topics: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dynamicTypeSize) private var type
+    private var motion = PanelMotion()
     @State var selection: Set<String>
     let finish: () -> Void
 
@@ -192,7 +225,10 @@ private struct Topics: View {
                 Text(store.reading.percentage == 100 ? "Your mix is all imported. Lower the imported share in Collection to include these topics." : "Choose what you’d like to read each day.")
                     .foregroundStyle(.secondary)
                 HStack {
-                    Text("\(selection.count) of \(names.count) selected").foregroundStyle(.secondary)
+                    Text("\(selection.count) of \(names.count) selected")
+                        .foregroundStyle(.secondary)
+                        .contentTransition(motion.count)
+                        .animation(motion.selection, value: selection.count)
                     Spacer()
                     Button(all ? "Clear all" : "Select all") {
                         selection = all ? [] : Set(names)
@@ -208,7 +244,9 @@ private struct Topics: View {
         }
         PrimaryAction(title: store.reading.usingImport ? "Save topics" : count == 0 ? "Pause daily quotes" : "Use \(count) \(count == 1 ? "quote" : "quotes")") {
             if store.update({ $0.preferences.categories = selection }) { finish() }
-        }.accessibilityIdentifier("applyTopics")
+        }
+        .animation(motion.selection, value: count)
+        .accessibilityIdentifier("applyTopics")
     }
 
     private func topic(_ name: String) -> some View {
@@ -223,6 +261,7 @@ private struct Topics: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .contentTransition(.opacity)
                     .foregroundStyle(.tint).opacity(selected ? 1 : 0.45)
                     .accessibilityHidden(true)
             }
@@ -233,6 +272,7 @@ private struct Topics: View {
             .background(.tint.opacity(selected ? 0.09 : 0), in: shape)
             .overlay(shape.stroke(.tint.opacity(selected ? 0.38 : 0.16), lineWidth: 1))
             .contentShape(shape)
+            .animation(motion.selection, value: selected)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -243,6 +283,7 @@ struct MixPicker: View {
     @EnvironmentObject private var store: Store
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var type
+    private var motion = PanelMotion()
     @Binding var percent: Int
     let signature: String?
     let count: Int
@@ -275,12 +316,16 @@ struct MixPicker: View {
                 Text("Built-in \(100 - percent)%")
             }
             .font(.subheadline.weight(.semibold)).monospacedDigit()
+            .contentTransition(motion.count)
+            .animation(motion.selection, value: percent)
             Picker("Imported share", selection: $percent) {
                 ForEach([0, 25, 50, 75, 100], id: \.self) { value in
                     Text("\(value)%").tag(value)
                 }
             }.pickerStyle(.segmented)
             Text(explanation).font(.footnote).foregroundStyle(.primary.opacity(0.75))
+                .contentTransition(.opacity)
+                .animation(motion.selection, value: percent)
         }
         .padding(18)
         .background(.background.opacity(0.8), in: RoundedRectangle(cornerRadius: 22))
@@ -288,6 +333,7 @@ struct MixPicker: View {
 }
 
 struct FavoritesScreen: View {
+    private var motion = PanelMotion()
     @EnvironmentObject private var store: Store
     var body: some View {
         let hidden = Set((store.reading.imported ?? []).map(\.id))
@@ -320,6 +366,7 @@ struct FavoritesScreen: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .animation(motion.selection, value: saved.count)
         }
         .background(Paper())
     }

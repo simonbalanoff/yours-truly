@@ -183,6 +183,7 @@ struct ImportQuotes: View {
     @EnvironmentObject private var store: Store
     @State private var picking = false
     @Environment(\.scenePhase) private var phase
+    private var motion = PanelMotion()
     @State private var review: QuotePack?
     @State private var filename = ""
     @State private var loading = false
@@ -192,7 +193,7 @@ struct ImportQuotes: View {
     let finish: () -> Void
 
     var body: some View {
-        Group {
+        ZStack {
             if let review {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
@@ -222,12 +223,16 @@ struct ImportQuotes: View {
                     .padding(.bottom, 16)
                 }
                 .scrollBounceBehavior(.basedOnSize)
+                .transition(motion.slide(22))
             } else if let imported = store.reading.imported {
                 collection(imported)
+                    .transition(motion.slide(-12))
             } else {
                 ImportIntro(loading: loading) { picking = true }
+                    .transition(motion.slide(-12))
             }
         }
+        .clipped()
         .fileImporter(isPresented: $picking, allowedContentTypes: [.plainText]) { result in
             guard case let .success(url) = result else {
                 problem = "Choose a readable text file from Files."
@@ -237,9 +242,10 @@ struct ImportQuotes: View {
             Task {
                 defer { loading = false }
                 do {
-                    review = try await Task.detached { try QuotePack.read(url) }.value
+                    let pack = try await Task.detached { try QuotePack.read(url) }.value
                     filename = url.lastPathComponent
                     percent = store.reading.imported == nil ? 50 : store.reading.percentage
+                    withAnimation(motion.page) { review = pack }
                 } catch let error as QuotePack.HeaderError {
                     problem = error.localizedDescription
                 } catch {
@@ -257,6 +263,7 @@ struct ImportQuotes: View {
                 if store.update({ $0.install(review, percent: percent) }) { finish() }
             }
             .disabled(loading)
+            .transition(.opacity)
         }
         Label("Saved only on this device", systemImage: "lock")
             .font(.footnote)
