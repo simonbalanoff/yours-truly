@@ -19,7 +19,6 @@ struct Quote: Decodable, Identifiable {
 struct QuotePack {
     let lines: [String]
     let skipped: Int
-
     let signature: String?
 
     enum HeaderError: LocalizedError {
@@ -48,14 +47,14 @@ struct QuotePack {
                 let content = value[value.index(after: colon)...].trimmingCharacters(in: .whitespaces)
                 switch field {
                 case "from":
-                    guard sender == nil, (1...60).contains(content.count),
+                    guard sender == nil, content.utf8.count <= 512, (1...60).contains(content.count),
                           !content.unicodeScalars.contains(where: { $0.properties.isBidiControl || $0.properties.generalCategory == .control }) else {
                         throw HeaderError.name
                     }
                     sender = content
                     continue
                 case "emoji":
-                    guard emoji == nil, content.count == 1, let first = content.unicodeScalars.first,
+                    guard emoji == nil, content.utf8.count <= 64, content.count == 1, let first = content.unicodeScalars.first,
                           first.properties.isEmoji, first.properties.isEmojiPresentation || content.unicodeScalars.count > 1 || first.value > 127 else {
                         throw HeaderError.emoji
                     }
@@ -116,6 +115,7 @@ struct Reading: Codable {
     var daily: String?
     var day = DateComponents()
     var used: Set<String> = []
+
     init(preferences: Preferences) {
         self.preferences = preferences
     }

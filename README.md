@@ -14,7 +14,9 @@
 
 ## A year of encouragement in one file
 
-I wanted to give someone a year’s worth of small, personal reminders. With Yours Truly, you can write them in a text file, one per line, and give it to someone you care about. They import it once and get a fresh pick each morning.
+I wanted to give someone a year’s worth of small, personal reminders. With Yours Truly, you can write them in a text file, one per line, and give it to someone you care about. They can choose how often your words appear alongside the built-in quotes. At 25%, one in every four daily picks is yours. Browsing has its own shuffle, so it won’t change that rhythm.
+
+Optional `From:` and `Emoji:` lines at the top of the file add a signature beneath each imported quote. The recipient sees the signature before importing and can adjust the mix anytime in Settings.
 
 The app also works on its own. It opens straight to one of 42 original quotes across 14 topics. Use the arrows to browse, tap the heart to keep a favorite, or come back to the day’s pick when you reopen the app.
 

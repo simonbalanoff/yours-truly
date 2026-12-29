@@ -39,6 +39,7 @@ final class ReadingTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: url) }
         try input.joined(separator: "\r\n").write(to: url, atomically: true, encoding: .utf8)
         let pack = try QuotePack.read(url)
+        XCTAssertNil(pack.signature)
         XCTAssertEqual(pack.lines, lines)
         XCTAssertEqual(pack.skipped, 2)
 
@@ -60,6 +61,8 @@ final class ReadingTests: XCTestCase {
     func testSignedMix() throws {
         let pack = try QuotePack("From: Alex\nEmoji: ❤️\n\nFirst\nSecond")
         XCTAssertEqual(pack.lines, ["First", "Second"])
+        XCTAssertEqual(try QuotePack("From: Alex\nFirst").signature, "From Alex")
+        XCTAssertEqual(try QuotePack("Emoji: 🫶🏽\nFirst").signature, "For you 🫶🏽")
         XCTAssertThrowsError(try QuotePack("Emoji: invalid\nFirst"))
         let quotes = try Quote.catalog()
         var reading = Reading(preferences: Preferences(categories: ["Confidence"]))
@@ -69,11 +72,16 @@ final class ReadingTests: XCTestCase {
             XCTAssertEqual(reading.imported?.first?.label, "From Alex ❤️")
             let ids = Set(try XCTUnwrap(reading.imported).map(\.id))
             var hits = 0
-            for _ in 0..<4 {
+            var dailyHits = 0
+            for day in 0..<4 {
+                let date = Date(timeIntervalSince1970: Double(day * 86400))
+                reading.refresh(quotes, at: date, calendar: .current, random: &rng)
+                if ids.contains(try XCTUnwrap(reading.daily)) { dailyHits += 1 }
                 let pick = try XCTUnwrap(reading.draw(quotes, excluding: nil, random: &rng))
                 if ids.contains(pick) { hits += 1 }
                 reading = try JSONDecoder().decode(Reading.self, from: JSONEncoder().encode(reading))
             }
+            XCTAssertEqual(dailyHits, percent / 25)
             XCTAssertEqual(hits, percent / 25)
         }
     }

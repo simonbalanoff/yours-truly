@@ -316,22 +316,9 @@ private struct ImportQuotes: View {
                         .redacted(reason: phase == .active ? [] : .privacy)
                     summary(review)
                 } else {
-                    Text("Use one quote per line. To sign the collection, add a name, an emoji, or both at the top.")
-                        .foregroundStyle(.secondary)
-                    VStack(alignment: .leading, spacing: 14) {
-                        Label("Example.txt", systemImage: "doc.plaintext")
-                            .font(.subheadline.weight(.medium)).foregroundStyle(.tint)
-                        Divider()
-                        let sample = ["From: Alex", "Emoji: 💛"] + store.catalog.prefix(2).map(\.text)
-                        ForEach(Array(sample.enumerated()), id: \.offset) { number, line in
-                            HStack(alignment: .firstTextBaseline, spacing: 14) {
-                                Text("\(number + 1)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                                Text(line).font(number < 2 ? .body.monospaced() : .system(.body, design: .serif)).lineSpacing(3)
-                            }
-                        }
-                    }
-                    .padding(20)
-                    .background(.background.opacity(0.8), in: RoundedRectangle(cornerRadius: 22))
+                    Text("Choose a plain text file with one quote per line. You can review your collection and choose how often it appears before importing.")
+                    Text("To include a signature, start the file with optional From: and Emoji: lines.")
+                        .font(.subheadline).foregroundStyle(.secondary)
                     Text("UTF-8 · Up to 4 MB and 5,000 quotes\n2,000 characters per quote")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
