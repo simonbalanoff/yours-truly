@@ -14,6 +14,7 @@
 		7458AABB89B829E16AE8175D /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0F0F0AEC6800D638645EB8 /* Store.swift */; };
 		84A2C121AEDB527466488F15 /* Reading.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF47B8D98AD7C466214CF003 /* Reading.swift */; };
 		A1A2D51191E6E33BFCB43F74 /* Flow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */; };
+		92823FDE468EE1B33A2CD118 /* ImportQuotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A0EA75400CDB9973094387 /* ImportQuotes.swift */; };
 		C0986DD82A7E2C4F8011ECE6 /* YoursTrulyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF184ACC6CC9633A414F922 /* YoursTrulyApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -40,6 +41,7 @@
 		5A51374A9B94267F7139B885 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		6B2464FEAA249A26B1E903DB /* YoursTrulyTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = YoursTrulyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flow.swift; sourceTree = "<group>"; };
+		D0A0EA75400CDB9973094387 /* ImportQuotes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportQuotes.swift; sourceTree = "<group>"; };
 		817A1AB693AC906AB4AED61E /* YoursTruly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YoursTruly.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F0F0F0AEC6800D638645EB8 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		BD5D773E39158C8EC8B38C2B /* OfflineFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineFlow.swift; sourceTree = "<group>"; };
@@ -89,6 +91,7 @@
 			isa = PBXGroup;
 			children = (
 				816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */,
+				D0A0EA75400CDB9973094387 /* ImportQuotes.swift */,
 				4A78B4776BCFAE4C55A1E6EB /* Quotes-v1.json */,
 				CF47B8D98AD7C466214CF003 /* Reading.swift */,
 				5A51374A9B94267F7139B885 /* Settings.swift */,
@@ -215,6 +218,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1A2D51191E6E33BFCB43F74 /* Flow.swift in Sources */,
+				92823FDE468EE1B33A2CD118 /* ImportQuotes.swift in Sources */,
 				84A2C121AEDB527466488F15 /* Reading.swift in Sources */,
 				3B9489BD613E754286D59B7F /* Settings.swift in Sources */,
 				7458AABB89B829E16AE8175D /* Store.swift in Sources */,
