@@ -23,6 +23,8 @@ final class OfflineFlow: XCTestCase {
         app.terminate()
         app.launch()
         XCTAssertTrue(quote.waitForExistence(timeout: 8))
+        XCTAssertEqual(quote.label, second)
+        app.buttons["Previous quote"].tap()
         XCTAssertEqual(quote.label, first)
         app.buttons["Favorites"].tap()
         XCTAssertTrue(app.staticTexts[first].waitForExistence(timeout: 3))

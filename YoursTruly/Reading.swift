@@ -113,6 +113,7 @@ struct Reading: Codable {
     private var browseSlots: [Bool]?
     var favorites: Set<String> = []
     var daily: String?
+    var selection: QuoteSelection?
     var day = DateComponents()
     var used: Set<String> = []
 
@@ -164,6 +165,9 @@ struct Reading: Codable {
             plan = DailyPlan(start: today, originals: originals, personal: personal, percent: percentage,
                              keeping: day == today ? daily : nil, random: &random)
         }
+        if let selection, selection.day != today || !(originals.contains(selection.id) || personal.contains(selection.id)) {
+            self.selection = nil
+        }
         day = today
         daily = plan?.id(on: date, calendar: calendar)
         if let daily { used.insert(daily) }
@@ -178,7 +182,7 @@ struct Reading: Codable {
             let signed = personal.contains(entry.id) && entry.label != "For you"
             quotes[entry.id] = WidgetQuote(text: String(entry.text.prefix(180)), signature: signed ? entry.label : nil)
         }
-        return WidgetSchedule(plan: plan, quotes: quotes)
+        return WidgetSchedule(plan: plan, quotes: quotes, selection: selection)
     }
 
     mutating func draw<R: RandomNumberGenerator>(_ catalog: [Quote], excluding current: String?, random: inout R) -> String? {

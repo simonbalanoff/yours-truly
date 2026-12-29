@@ -18,9 +18,9 @@ I wanted to give someone a year’s worth of small, personal reminders. With You
 
 Optional `From:` and `Emoji:` lines at the top of the file add a signature beneath each imported quote. The recipient sees the signature before importing and can adjust the mix anytime in Settings.
 
-The app also works on its own. It opens straight to one of 420 original quotes across 14 topics. Use the arrows to browse, tap the heart to keep a favorite, or come back to the day’s pick when you reopen the app.
+The app also works on its own. It opens straight to one of 420 original quotes across 14 topics. Use the arrows to browse, tap the heart to keep a favorite, or reopen the app to pick up where you left off.
 
-Add the Daily Quote widget below the Lock Screen clock to see the same daily pick, including its signature when provided. Tap it to read the full quote.
+Add the Daily Quote widget below the Lock Screen clock to see the quote you’re reading, including its signature when provided. The widget follows the arrows and returns to the daily rotation at local midnight. Tap it to read the full quote.
 
 ## Behind the motion
 

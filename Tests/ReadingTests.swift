@@ -69,9 +69,16 @@ final class ReadingTests: XCTestCase {
         reading.refresh(catalog, at: start, calendar: calendar, random: &rng)
         let data = try JSONEncoder().encode(XCTUnwrap(reading.widgetSchedule(catalog)))
         let widget = try JSONDecoder().decode(WidgetSchedule.self, from: data)
+        let selected = try XCTUnwrap(reading.imported?.first { $0.id != reading.daily })
+        reading.selection = QuoteSelection(day: reading.day, id: selected.id)
+        let changed = try XCTUnwrap(reading.widgetSchedule(catalog))
+        XCTAssertEqual(changed.quote(on: start, calendar: calendar), WidgetQuote(text: selected.text, signature: "From Alex ❤️"))
+        let tomorrow = try XCTUnwrap(calendar.date(byAdding: .day, value: 1, to: start))
+        XCTAssertEqual(changed.quote(on: tomorrow, calendar: calendar), widget.quote(on: tomorrow, calendar: calendar))
         for offset in [0, 1, 2, 3, 14, 45] {
             let date = try XCTUnwrap(calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: start)))
             reading.refresh(catalog, at: date, calendar: calendar, random: &rng)
+            if offset > 0 { XCTAssertNil(reading.selection) }
             let daily = try XCTUnwrap(reading.entries(catalog).first { $0.id == reading.daily })
             _ = reading.draw(catalog, excluding: daily.id, random: &rng)
             let quote = try XCTUnwrap(widget.quote(on: date, calendar: calendar))

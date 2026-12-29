@@ -118,7 +118,6 @@ struct Today: View {
             guard url.absoluteString == "yourstruly://daily" else { return }
             panel = nil
             store.refreshDay()
-            store.move(-store.index)
         }
         .sheet(item: $panel) { selection in
             Group {

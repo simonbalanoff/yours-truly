@@ -94,23 +94,26 @@ final class Store: ObservableObject {
         let reset = next.day != reading.day || next.daily != reading.daily || trail.isEmpty ||
             next.eligible(catalog) != reading.eligible(catalog)
         guard commit(next) else { return false }
-        publishWidget()
+        publishWidget(next.widgetSchedule(catalog))
         if reset {
             trail = [next.daily].compactMap { $0 }
-            index = 0
+            if let selection = next.selection, selection.id != next.daily {
+                trail.append(selection.id)
+            }
+            index = max(0, trail.count - 1)
         }
         return true
     }
 
-    private func publishWidget() {
+    private func publishWidget(_ schedule: WidgetSchedule?) {
         guard ProcessInfo.processInfo.environment["YT_TEST_STORE"] == nil,
-              let schedule = reading.widgetSchedule(catalog), schedule != publishedSchedule,
+              let schedule, schedule != publishedSchedule,
               var url = WidgetSchedule.file else { return }
         do {
             let encoder = JSONEncoder()
             encoder.outputFormatting = .sortedKeys
             let data = try encoder.encode(schedule)
-            if (try? Data(contentsOf: url)) != data {
+            if publishedSchedule != nil || (try? Data(contentsOf: url)) != data {
                 try data.write(to: url, options: [.atomic, .completeFileProtection])
                 var attributes = URLResourceValues()
                 attributes.isExcludedFromBackup = true
@@ -137,15 +140,23 @@ final class Store: ObservableObject {
     }
 
     func move(_ step: Int) {
-        if trail.indices.contains(index + step) {
-            index += step
-        } else if step == 1 {
-            var next = reading
-            guard let id = next.draw(catalog, excluding: current?.id, random: &random),
-                  commit(next) else { return }
-            trail.append(id)
-            index += 1
+        let destination = index + step
+        var next = reading
+        let id: String
+        if trail.indices.contains(destination) {
+            id = trail[destination]
+        } else if step == 1, let drawn = next.draw(catalog, excluding: current?.id, random: &random) {
+            id = drawn
+        } else {
+            return
         }
+        next.selection = id == next.daily ? nil : QuoteSelection(day: next.day, id: id)
+        guard commit(next) else { return }
+        if destination == trail.count { trail.append(id) }
+        index = destination
+        var schedule = publishedSchedule ?? next.widgetSchedule(catalog)
+        schedule?.selection = next.selection
+        publishWidget(schedule)
     }
 
     func binding<T>(_ key: WritableKeyPath<Preferences, T>) -> Binding<T> {

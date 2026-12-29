@@ -46,6 +46,11 @@ struct WidgetQuote: Codable, Equatable {
     let signature: String?
 }
 
+struct QuoteSelection: Codable, Equatable {
+    let day: DateComponents
+    let id: String
+}
+
 struct WidgetSchedule: Codable, Equatable {
     static let kind = "YoursTrulyDaily"
     static var file: URL? {
@@ -55,8 +60,13 @@ struct WidgetSchedule: Codable, Equatable {
 
     let plan: DailyPlan
     let quotes: [String: WidgetQuote]
+    var selection: QuoteSelection?
 
     func quote(on date: Date, calendar: Calendar) -> WidgetQuote? {
-        plan.id(on: date, calendar: calendar).flatMap { quotes[$0] }
+        if let selection, selection.day == calendar.dateComponents([.era, .year, .month, .day], from: date),
+           let selected = quotes[selection.id] {
+            return selected
+        }
+        return plan.id(on: date, calendar: calendar).flatMap { quotes[$0] }
     }
 }
