@@ -107,7 +107,7 @@ private struct SettingsRow: View {
 }
 
 struct SettingsScreen: View {
-    private enum Page { case settings, topics, collection }
+    private enum Page { case settings, topics, collection, support, privacy }
     @EnvironmentObject private var store: Store
     @State private var page = Page.settings
     private var motion = PanelMotion()
@@ -118,6 +118,7 @@ struct SettingsScreen: View {
                 VStack(spacing: 0) {
                     PanelHeader(title: "Settings")
                     overview
+                    footer
                 }
                 .transition(motion.slide(-14))
             } else {
@@ -132,8 +133,10 @@ struct SettingsScreen: View {
                     .padding(.top, 14)
                     if page == .topics {
                         Topics(selection: store.reading.preferences.categories) { page = .settings }
-                    } else {
+                    } else if page == .collection {
                         ImportQuotes { page = .settings }
+                    } else {
+                        HelpPage(privacy: page == .privacy)
                     }
                 }
                 .transition(motion.slide(26))
@@ -185,6 +188,29 @@ struct SettingsScreen: View {
             }
             .padding(22)
         }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private var footer: some View {
+        HStack(spacing: 12) {
+            Button { page = .support } label: {
+                Image(systemName: "questionmark.circle")
+                    .frame(width: 48, height: 48)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Support")
+            .accessibilityHint("Opens frequently asked questions and contact information.")
+            Button { page = .privacy } label: {
+                Image(systemName: "hand.raised")
+                    .frame(width: 48, height: 48)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Privacy Policy")
+        }
+        .buttonStyle(.plain)
+        .font(.title3)
+        .foregroundStyle(.secondary)
+        .padding(.bottom, 8)
     }
 }
 

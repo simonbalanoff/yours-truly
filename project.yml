@@ -10,24 +10,27 @@ targets:
   YoursTruly:
     type: application
     platform: iOS
-    sources: [YoursTruly, Shared/DailyPlan.swift]
+    sources: [YoursTruly, Shared/DailyPlan.swift, Shared/PrivacyInfo.xcprivacy]
     dependencies:
       - target: DailyWidget
     settings:
+      CODE_SIGN_STYLE: Automatic
+      TARGETED_DEVICE_FAMILY: "1"
       DEVELOPMENT_TEAM: DY9DQ262AY
       CODE_SIGN_ENTITLEMENTS: Shared/YoursTruly.entitlements
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       PRODUCT_BUNDLE_IDENTIFIER: local.yourstruly.ios
+      INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
       INFOPLIST_KEY_CFBundleDisplayName: Yours Truly
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
       INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
       INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-      MARKETING_VERSION: 0.1.0
+      MARKETING_VERSION: 1.0.0
       CURRENT_PROJECT_VERSION: 1
   DailyWidget:
     type: app-extension
     platform: iOS
-    sources: [Widget, Shared/DailyPlan.swift]
+    sources: [Widget, Shared/DailyPlan.swift, Shared/PrivacyInfo.xcprivacy]
     info:
       path: Widget/Info.plist
       properties:
@@ -37,12 +40,14 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
+      CODE_SIGN_STYLE: Automatic
+      TARGETED_DEVICE_FAMILY: "1"
       DEVELOPMENT_TEAM: DY9DQ262AY
       CODE_SIGN_ENTITLEMENTS: Shared/YoursTruly.entitlements
       PRODUCT_BUNDLE_IDENTIFIER: local.yourstruly.ios.daily
       APPLICATION_EXTENSION_API_ONLY: YES
       SKIP_INSTALL: YES
-      MARKETING_VERSION: 0.1.0
+      MARKETING_VERSION: 1.0.0
       CURRENT_PROJECT_VERSION: 1
   YoursTrulyTests:
     type: bundle.unit-test
@@ -65,5 +70,7 @@ schemes:
     build:
       targets:
         YoursTruly: all
+    archive:
+      config: Release
     test:
       targets: [YoursTrulyTests, YoursTrulyUITests]

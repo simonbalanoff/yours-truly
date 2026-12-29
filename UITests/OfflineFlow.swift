@@ -37,6 +37,18 @@ final class OfflineFlow: XCTestCase {
         app.buttons["Import quotes"].tap()
         XCTAssertTrue(app.buttons["Choose file"].waitForExistence(timeout: 3))
         app.buttons["Back to settings"].tap()
+        for page in ["Support", "Privacy Policy"] {
+            let button = app.buttons[page]
+            if !button.isHittable { app.swipeUp() }
+            button.tap()
+            let title = page == "Support" ? "FAQ" : page
+            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 3))
+            if page == "Support" {
+                app.buttons["How do I import quotes?"].tap()
+                XCTAssertTrue(app.staticTexts["Contact me"].exists)
+            }
+            app.buttons["Back to settings"].tap()
+        }
         app.buttons["Done"].tap()
         XCTAssertTrue(quote.waitForExistence(timeout: 3))
     }
