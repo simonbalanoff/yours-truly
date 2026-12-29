@@ -316,14 +316,18 @@ private struct ImportQuotes: View {
                         .redacted(reason: phase == .active ? [] : .privacy)
                     summary(review)
                 } else {
-                    Text("Choose a plain text file with one quote per line. You can review your collection and choose how often it appears before importing.")
-                    Text("To include a signature, start the file with optional From: and Emoji: lines.")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                    Text("UTF-8 · Up to 4 MB and 5,000 quotes\n2,000 characters per quote")
-                        .font(.footnote).foregroundStyle(.secondary)
+                    filePicker
+                    DisclosureGroup("How to sign your quotes") {
+                        Text("At the top of the file, put a name after **From:** and an emoji after **Emoji:** on separate lines. Both are optional.")
+                            .font(.subheadline)
+                            .lineSpacing(4)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 10)
+                    }
+                    .font(.body.weight(.medium))
+                    .padding(.horizontal, 4)
+                    .frame(minHeight: 44)
                 }
-                Label("The app keeps its copy on this device only.", systemImage: "lock")
-                    .foregroundStyle(.secondary).font(.subheadline)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 22)
@@ -344,7 +348,7 @@ private struct ImportQuotes: View {
                 } catch let error as QuotePack.HeaderError {
                     problem = error.localizedDescription
                 } catch {
-                    problem = "Choose a UTF-8 .txt file up to 4 MB with at least one valid quote and no more than 5,000."
+                    problem = "Try a plain text file with one quote per line. For a large collection, try splitting it into smaller files."
                 }
             }
         }
@@ -357,10 +361,46 @@ private struct ImportQuotes: View {
             PrimaryAction(title: store.reading.imported == nil ? "Import collection" : "Replace collection") {
                 if store.update({ $0.install(review, percent: percent) }) { finish() }
             }
-        } else {
-            PrimaryAction(title: loading ? "Reading file…" : "Choose file") { picking = true }
-                .disabled(loading)
         }
+        Label("Saved only on this device", systemImage: "lock")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .padding(.vertical, 14)
+    }
+
+    private var filePicker: some View {
+        let border = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        return Button { picking = true } label: {
+            VStack(spacing: 10) {
+                Group {
+                    if loading {
+                        ProgressView()
+                    } else {
+                        Image(systemName: "folder.badge.plus")
+                            .font(.system(size: 32, weight: .regular))
+                            .symbolRenderingMode(.hierarchical)
+                    }
+                }
+                .frame(width: 68, height: 68)
+                .background(.tint.opacity(0.09), in: Circle())
+                .padding(.bottom, 6)
+                Text(loading ? "Reading file…" : "Choose file")
+                    .font(.title3.weight(.semibold))
+                Text("A .txt file with one quote per line")
+                    .font(.subheadline)
+                    .foregroundStyle(.primary.opacity(0.75))
+            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 36)
+            .frame(maxWidth: .infinity)
+            .background(.background.opacity(0.55), in: border)
+            .overlay(border.strokeBorder(.tint.opacity(0.55), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [5, 6])))
+            .contentShape(border)
+        }
+        .disabled(loading)
+        .accessibilityLabel(loading ? "Reading file" : "Choose file")
+        .accessibilityHint("Choose a text file with one quote per line from Files.")
     }
 
     @ViewBuilder
