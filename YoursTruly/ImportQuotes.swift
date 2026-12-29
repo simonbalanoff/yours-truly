@@ -305,17 +305,6 @@ struct ImportQuotes: View {
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
                 .disabled(loading)
-                LazyVStack(alignment: .leading, spacing: 16) {
-                    ForEach(entries) { entry in
-                        Divider()
-                        Text(verbatim: entry.text)
-                            .font(.system(.title3, design: .serif))
-                            .lineSpacing(3)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .privacySensitive()
-                .redacted(reason: phase == .active ? [] : .privacy)
             }
             .padding(.horizontal, 22)
             .padding(.bottom, 18)

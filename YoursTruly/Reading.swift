@@ -114,6 +114,7 @@ struct Reading: Codable {
     var favorites: Set<String> = []
     var daily: String?
     var selection: QuoteSelection?
+    var displayedID: String? { selection?.id ?? daily }
     var day = DateComponents()
     var used: Set<String> = []
 

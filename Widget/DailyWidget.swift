@@ -32,10 +32,11 @@ private struct Provider: TimelineProvider {
               let data = try? Data(contentsOf: url),
               let schedule = try? JSONDecoder().decode(WidgetSchedule.self, from: data) else { return [] }
         let calendar = Calendar.current
-        let today = calendar.startOfDay(for: .now)
+        let now = Date.now
+        let today = calendar.startOfDay(for: now)
         return (0..<14).compactMap { offset in
             guard let date = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
-            return DailyEntry(date: date, quote: schedule.quote(on: date, calendar: calendar))
+            return DailyEntry(date: offset == 0 ? now : date, quote: schedule.quote(on: date, calendar: calendar))
         }
     }
 }

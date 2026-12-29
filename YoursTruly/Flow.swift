@@ -161,6 +161,10 @@ enum RibbonShader {
         float2 reading = (uv - .5f) * float2(1.4f, 3.9f);
         float quiet = 1.0f - .70f * exp(-dot(reading, reading));
         float intensity = min(.88f, .07f + quiet * (.11f + .53f * light + .20f * veil + .36f * dye)) * u.frame.w;
+        if (u.paper.r > .5f) {
+            float detail = (.24f * light + .12f * veil + .32f * dye) * quiet;
+            intensity = min(.86f, intensity + u.frame.w * (detail - .05f));
+        }
         float3 color = mix(u.paper.rgb, tint, intensity);
         color += (.062f * edge + .075f * dye) * quiet * mix(u.b.rgb, u.c.rgb, lower);
         color += (hashPoint(position.xy) - .5f) * .011f;

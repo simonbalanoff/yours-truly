@@ -59,8 +59,8 @@ final class Store: ObservableObject {
     var categories: [String] { Set(catalog.map(\.primaryCategory)).sorted() }
     var entries: [Entry] { reading.entries(catalog) }
     var current: Entry? {
-        guard trail.indices.contains(index) else { return nil }
-        return entries.first { $0.id == trail[index] }
+        guard let id = reading.displayedID else { return nil }
+        return entries.first { $0.id == id }
     }
 
     init(repository: Repository = LocalFile(), now: @escaping () -> Date = Date.init) {
@@ -82,7 +82,11 @@ final class Store: ObservableObject {
 
     func refreshDay() {
         let day = Calendar.current.dateComponents([.era, .year, .month, .day], from: now())
-        if day != reading.day { update { _ in } }
+        if day != reading.day {
+            update { _ in }
+        } else if publishedSchedule == nil {
+            publishWidget(reading.widgetSchedule(catalog))
+        }
     }
 
     @discardableResult
@@ -94,7 +98,6 @@ final class Store: ObservableObject {
         let reset = next.day != reading.day || next.daily != reading.daily || trail.isEmpty ||
             next.eligible(catalog) != reading.eligible(catalog)
         guard commit(next) else { return false }
-        publishWidget(next.widgetSchedule(catalog))
         if reset {
             trail = [next.daily].compactMap { $0 }
             if let selection = next.selection, selection.id != next.daily {
@@ -107,8 +110,9 @@ final class Store: ObservableObject {
 
     private func publishWidget(_ schedule: WidgetSchedule?) {
         guard ProcessInfo.processInfo.environment["YT_TEST_STORE"] == nil,
-              let schedule, schedule != publishedSchedule,
-              var url = WidgetSchedule.file else { return }
+              var schedule, var url = WidgetSchedule.file else { return }
+        schedule.selection = reading.displayedID.map { QuoteSelection(day: reading.day, id: $0) }
+        guard schedule != publishedSchedule else { return }
         do {
             let encoder = JSONEncoder()
             encoder.outputFormatting = .sortedKeys
@@ -118,9 +122,9 @@ final class Store: ObservableObject {
                 var attributes = URLResourceValues()
                 attributes.isExcludedFromBackup = true
                 try url.setResourceValues(attributes)
-                WidgetCenter.shared.reloadTimelines(ofKind: WidgetSchedule.kind)
             }
             publishedSchedule = schedule
+            WidgetCenter.shared.reloadTimelines(ofKind: WidgetSchedule.kind)
         } catch {
             try? FileManager.default.removeItem(at: url)
             publishedSchedule = nil
@@ -128,10 +132,12 @@ final class Store: ObservableObject {
         }
     }
 
-    private func commit(_ next: Reading) -> Bool {
+    private func commit(_ next: Reading, browsing: Bool = false) -> Bool {
         do {
             try repository.save(next)
             reading = next
+            let cached = browsing ? publishedSchedule : nil
+            publishWidget(cached ?? next.widgetSchedule(catalog))
             return true
         } catch {
             saveError = true
@@ -140,6 +146,7 @@ final class Store: ObservableObject {
     }
 
     func move(_ step: Int) {
+        refreshDay()
         let destination = index + step
         var next = reading
         let id: String
@@ -151,12 +158,9 @@ final class Store: ObservableObject {
             return
         }
         next.selection = id == next.daily ? nil : QuoteSelection(day: next.day, id: id)
-        guard commit(next) else { return }
+        guard commit(next, browsing: true) else { return }
         if destination == trail.count { trail.append(id) }
         index = destination
-        var schedule = publishedSchedule ?? next.widgetSchedule(catalog)
-        schedule?.selection = next.selection
-        publishWidget(schedule)
     }
 
     func binding<T>(_ key: WritableKeyPath<Preferences, T>) -> Binding<T> {
