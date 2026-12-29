@@ -1,2 +1,31 @@
-# yours-truly
-A native iOS app for daily motivation and private encouragement. Send scheduled notes, share personalized quotes, and surprise the people you care about through Home Screen and Lock Screen widgets.
+<h1 align="center">Yours Truly</h1>
+
+<p align="center">A daily quote for iPhone, with color you can stir.</p>
+
+<p align="center">
+  <img src="showcase/rose.png" width="30%" alt="Rose theme showing the quote Give the next ten minutes to something you want to exist.">
+  &nbsp;
+  <img src="showcase/indigo.gif" width="30%" alt="In the Indigo theme, a drag stirs the color, a swipe advances to a new quote, and a tap saves it.">
+  &nbsp;
+  <img src="showcase/sage.png" width="30%" alt="Sage theme with a saved quote about noticing a good minute in a complicated week.">
+</p>
+
+<p align="center"><sub>iOS 17+ &nbsp;·&nbsp; SwiftUI &nbsp;·&nbsp; Metal &nbsp;·&nbsp; In development</sub></p>
+
+## A year of encouragement in one file
+
+I wanted to give someone a year’s worth of small, personal reminders. With Yours Truly, you can write them in a text file, one per line, and give it to someone you care about. They import it once and get a fresh pick each morning.
+
+The app also works on its own. It opens straight to one of 42 original quotes across 14 topics. Swipe up to browse, tap the heart to keep a favorite, or come back to the day’s pick when you reopen the app.
+
+## Behind the motion
+
+Drag sideways and the colors curl around your finger, then slowly settle. The words stay still. The three palettes above are Rose, Indigo, and Sage. Each has a [dark appearance](showcase/night.png).
+
+I adapted the WebGL ribbon shader from my Apple Wrapped project into a native Metal simulation. Two small textures pass motion and dye back and forth on a 144 × 288 grid. SwiftUI draws the text separately at full resolution, so the letters stay sharp as the colors move underneath.
+
+The renderer requests 20 frames per second at rest and 60 during interaction. It pauses when the reader is covered or inactive, and when Reduce Motion or Low Power Mode is on.
+
+## What stays private
+
+Yours Truly works offline without accounts, analytics, or a backend. The app stores its copy of an imported collection and your favorites on the device, outside backups. You can switch back to the built-in quotes at any time or remove the collection without changing the original file.

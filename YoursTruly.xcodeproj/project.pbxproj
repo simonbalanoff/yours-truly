@@ -1,0 +1,522 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		20192E2051B13275C0DD41FD /* ReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2A479D647A468B93D891A8 /* ReadingTests.swift */; };
+		3B9489BD613E754286D59B7F /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A51374A9B94267F7139B885 /* Settings.swift */; };
+		4686116CE5329FED31F1B9CE /* Quotes-v1.json in Resources */ = {isa = PBXBuildFile; fileRef = 4A78B4776BCFAE4C55A1E6EB /* Quotes-v1.json */; };
+		501433ECDA9C1C03FA353817 /* OfflineFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD5D773E39158C8EC8B38C2B /* OfflineFlow.swift */; };
+		7458AABB89B829E16AE8175D /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0F0F0AEC6800D638645EB8 /* Store.swift */; };
+		84A2C121AEDB527466488F15 /* Reading.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF47B8D98AD7C466214CF003 /* Reading.swift */; };
+		A1A2D51191E6E33BFCB43F74 /* Flow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */; };
+		C0986DD82A7E2C4F8011ECE6 /* YoursTrulyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF184ACC6CC9633A414F922 /* YoursTrulyApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		25B88132EAA35B7874028154 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 860ABD8D376ABB1589CCB7CC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 649160AD0B4B754E9556102A;
+			remoteInfo = YoursTruly;
+		};
+		FBC9765B2E7AFF0C6A4707FB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 860ABD8D376ABB1589CCB7CC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 649160AD0B4B754E9556102A;
+			remoteInfo = YoursTruly;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3EF184ACC6CC9633A414F922 /* YoursTrulyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoursTrulyApp.swift; sourceTree = "<group>"; };
+		4A78B4776BCFAE4C55A1E6EB /* Quotes-v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Quotes-v1.json"; sourceTree = "<group>"; };
+		5A51374A9B94267F7139B885 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		6B2464FEAA249A26B1E903DB /* YoursTrulyTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = YoursTrulyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flow.swift; sourceTree = "<group>"; };
+		817A1AB693AC906AB4AED61E /* YoursTruly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YoursTruly.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F0F0F0AEC6800D638645EB8 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		BD5D773E39158C8EC8B38C2B /* OfflineFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineFlow.swift; sourceTree = "<group>"; };
+		CF47B8D98AD7C466214CF003 /* Reading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reading.swift; sourceTree = "<group>"; };
+		FE2A479D647A468B93D891A8 /* ReadingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingTests.swift; sourceTree = "<group>"; };
+		FF1B6F70B89F02CAA27666BF /* YoursTrulyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = YoursTrulyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1331C86ED0CC5C3B6F9BBA0D = {
+			isa = PBXGroup;
+			children = (
+				7D7DE7C8B695C7845DC4C034 /* Tests */,
+				2C5777C8B5294646F33222FE /* UITests */,
+				A3341BBB2D0BCD9A8E1C526E /* YoursTruly */,
+				4D2A9D5398E8A2D19843821A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2C5777C8B5294646F33222FE /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				BD5D773E39158C8EC8B38C2B /* OfflineFlow.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		4D2A9D5398E8A2D19843821A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				817A1AB693AC906AB4AED61E /* YoursTruly.app */,
+				6B2464FEAA249A26B1E903DB /* YoursTrulyTests.xctest */,
+				FF1B6F70B89F02CAA27666BF /* YoursTrulyUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7D7DE7C8B695C7845DC4C034 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				FE2A479D647A468B93D891A8 /* ReadingTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		A3341BBB2D0BCD9A8E1C526E /* YoursTruly */ = {
+			isa = PBXGroup;
+			children = (
+				816ACBE4A1A6EC4EB65E60A7 /* Flow.swift */,
+				4A78B4776BCFAE4C55A1E6EB /* Quotes-v1.json */,
+				CF47B8D98AD7C466214CF003 /* Reading.swift */,
+				5A51374A9B94267F7139B885 /* Settings.swift */,
+				8F0F0F0AEC6800D638645EB8 /* Store.swift */,
+				3EF184ACC6CC9633A414F922 /* YoursTrulyApp.swift */,
+			);
+			path = YoursTruly;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		649160AD0B4B754E9556102A /* YoursTruly */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EB4EDDE30F42A0D1C7D7D129 /* Build configuration list for PBXNativeTarget "YoursTruly" */;
+			buildPhases = (
+				B582DAF58EB8C097CE52CA51 /* Sources */,
+				5261C7318F4C8A816F6BB8C8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YoursTruly;
+			packageProductDependencies = (
+			);
+			productName = YoursTruly;
+			productReference = 817A1AB693AC906AB4AED61E /* YoursTruly.app */;
+			productType = "com.apple.product-type.application";
+		};
+		94BB6BF1E44539B9D8069765 /* YoursTrulyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8EFF26FB4680AF040521903A /* Build configuration list for PBXNativeTarget "YoursTrulyUITests" */;
+			buildPhases = (
+				02028E27B79C08C475FF9A54 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				442302A89732AA1A4C6F9A03 /* PBXTargetDependency */,
+			);
+			name = YoursTrulyUITests;
+			packageProductDependencies = (
+			);
+			productName = YoursTrulyUITests;
+			productReference = FF1B6F70B89F02CAA27666BF /* YoursTrulyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A37AA90AE3FFB64BB740D56D /* YoursTrulyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7187ABD8FD0ABD3E25455A6F /* Build configuration list for PBXNativeTarget "YoursTrulyTests" */;
+			buildPhases = (
+				EB4225AFF0B769AE2D7CB430 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F8324F8F6BD7BC22F785C281 /* PBXTargetDependency */,
+			);
+			name = YoursTrulyTests;
+			packageProductDependencies = (
+			);
+			productName = YoursTrulyTests;
+			productReference = 6B2464FEAA249A26B1E903DB /* YoursTrulyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		860ABD8D376ABB1589CCB7CC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					94BB6BF1E44539B9D8069765 = {
+						TestTargetID = 649160AD0B4B754E9556102A;
+					};
+				};
+			};
+			buildConfigurationList = 778D52939C5F0185C3EBAD15 /* Build configuration list for PBXProject "YoursTruly" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1331C86ED0CC5C3B6F9BBA0D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4D2A9D5398E8A2D19843821A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				649160AD0B4B754E9556102A /* YoursTruly */,
+				A37AA90AE3FFB64BB740D56D /* YoursTrulyTests */,
+				94BB6BF1E44539B9D8069765 /* YoursTrulyUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5261C7318F4C8A816F6BB8C8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4686116CE5329FED31F1B9CE /* Quotes-v1.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		02028E27B79C08C475FF9A54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				501433ECDA9C1C03FA353817 /* OfflineFlow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B582DAF58EB8C097CE52CA51 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1A2D51191E6E33BFCB43F74 /* Flow.swift in Sources */,
+				84A2C121AEDB527466488F15 /* Reading.swift in Sources */,
+				3B9489BD613E754286D59B7F /* Settings.swift in Sources */,
+				7458AABB89B829E16AE8175D /* Store.swift in Sources */,
+				C0986DD82A7E2C4F8011ECE6 /* YoursTrulyApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB4225AFF0B769AE2D7CB430 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20192E2051B13275C0DD41FD /* ReadingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		442302A89732AA1A4C6F9A03 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 649160AD0B4B754E9556102A /* YoursTruly */;
+			targetProxy = 25B88132EAA35B7874028154 /* PBXContainerItemProxy */;
+		};
+		F8324F8F6BD7BC22F785C281 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 649160AD0B4B754E9556102A /* YoursTruly */;
+			targetProxy = FBC9765B2E7AFF0C6A4707FB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A3CF6A84B10EEB04EBE0D21 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DY9DQ262AY;
+				INFOPLIST_KEY_CFBundleDisplayName = "Yours Truly";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.yourstruly.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		357A786ACB75BA961657EAA2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		58CBBFDFA580334566343F52 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.yourstruly.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YoursTruly.app/YoursTruly";
+			};
+			name = Debug;
+		};
+		B65EB2C2F9AC171E864A5A47 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.yourstruly.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = YoursTruly;
+			};
+			name = Debug;
+		};
+		D6CD14D0724C2336B0CA90DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E008BC34B4EC6064B85C6797 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.yourstruly.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YoursTruly.app/YoursTruly";
+			};
+			name = Release;
+		};
+		E36A5144E55D585A90AADAEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.yourstruly.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = YoursTruly;
+			};
+			name = Release;
+		};
+		E45355CA9E5FADCD01226FB6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DY9DQ262AY;
+				INFOPLIST_KEY_CFBundleDisplayName = "Yours Truly";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.yourstruly.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7187ABD8FD0ABD3E25455A6F /* Build configuration list for PBXNativeTarget "YoursTrulyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58CBBFDFA580334566343F52 /* Debug */,
+				E008BC34B4EC6064B85C6797 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		778D52939C5F0185C3EBAD15 /* Build configuration list for PBXProject "YoursTruly" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				357A786ACB75BA961657EAA2 /* Debug */,
+				D6CD14D0724C2336B0CA90DB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8EFF26FB4680AF040521903A /* Build configuration list for PBXNativeTarget "YoursTrulyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B65EB2C2F9AC171E864A5A47 /* Debug */,
+				E36A5144E55D585A90AADAEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EB4EDDE30F42A0D1C7D7D129 /* Build configuration list for PBXNativeTarget "YoursTruly" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E45355CA9E5FADCD01226FB6 /* Debug */,
+				0A3CF6A84B10EEB04EBE0D21 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 860ABD8D376ABB1589CCB7CC /* Project object */;
+}

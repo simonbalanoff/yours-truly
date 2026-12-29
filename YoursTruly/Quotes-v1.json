@@ -1,0 +1,477 @@
+[
+  {
+    "id": "self-love-0001",
+    "text": "There is room in the photograph for you, too.",
+    "primaryCategory": "Self-love",
+    "categories": [
+      "Self-love"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "self-love-0002",
+    "text": "You deserve the same patience you give a friend who is learning.",
+    "primaryCategory": "Self-love",
+    "categories": [
+      "Self-love"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "self-love-0003",
+    "text": "Wear the thing you keep saving for a more confident day.",
+    "primaryCategory": "Self-love",
+    "categories": [
+      "Self-love"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "confidence-0001",
+    "text": "Your voice belongs in the room even on the days it shakes.",
+    "primaryCategory": "Confidence",
+    "categories": [
+      "Confidence"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "confidence-0002",
+    "text": "You know more than you can remember in the minute before you begin.",
+    "primaryCategory": "Confidence",
+    "categories": [
+      "Confidence"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "confidence-0003",
+    "text": "Let your idea take up a whole sentence without an apology.",
+    "primaryCategory": "Confidence",
+    "categories": [
+      "Confidence",
+      "Motivation"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "motivation-0001",
+    "text": "A small beginning counts even if nobody sees it happen.",
+    "primaryCategory": "Motivation",
+    "categories": [
+      "Motivation"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "motivation-0002",
+    "text": "Make the first task small enough to fit between two songs.",
+    "primaryCategory": "Motivation",
+    "categories": [
+      "Motivation"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "motivation-0003",
+    "text": "Give the next ten minutes to something you want to exist.",
+    "primaryCategory": "Motivation",
+    "categories": [
+      "Motivation"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "anxiety-and-overthinking-0001",
+    "text": "You can leave a question unanswered while you eat your lunch.",
+    "primaryCategory": "Anxiety and overthinking",
+    "categories": [
+      "Anxiety and overthinking"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "anxiety-and-overthinking-0002",
+    "text": "A pause in a conversation has more than one possible meaning.",
+    "primaryCategory": "Anxiety and overthinking",
+    "categories": [
+      "Anxiety and overthinking"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "anxiety-and-overthinking-0003",
+    "text": "Set the imaginary rehearsal aside and let the real moment surprise you.",
+    "primaryCategory": "Anxiety and overthinking",
+    "categories": [
+      "Anxiety and overthinking"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "personal-growth-0001",
+    "text": "Changing your mind can mean you listened closely.",
+    "primaryCategory": "Personal growth",
+    "categories": [
+      "Personal growth"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "personal-growth-0002",
+    "text": "Some lessons show up first as a shorter time spent starting over.",
+    "primaryCategory": "Personal growth",
+    "categories": [
+      "Personal growth"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "personal-growth-0003",
+    "text": "Try an answer that fits who you are becoming.",
+    "primaryCategory": "Personal growth",
+    "categories": [
+      "Personal growth"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "discipline-0001",
+    "text": "A routine can have a smaller version for hard days.",
+    "primaryCategory": "Discipline",
+    "categories": [
+      "Discipline"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "discipline-0002",
+    "text": "The day after a missed practice is a perfectly good day to practice.",
+    "primaryCategory": "Discipline",
+    "categories": [
+      "Discipline"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "discipline-0003",
+    "text": "Leave the book open to the page where tomorrow begins.",
+    "primaryCategory": "Discipline",
+    "categories": [
+      "Discipline"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "happiness-0001",
+    "text": "A good minute is worth noticing even in a complicated week.",
+    "primaryCategory": "Happiness",
+    "categories": [
+      "Happiness"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "happiness-0002",
+    "text": "There is a particular joy in hearing someone laugh before they finish a story.",
+    "primaryCategory": "Happiness",
+    "categories": [
+      "Happiness"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "happiness-0003",
+    "text": "Put on the song that makes the kitchen feel bigger.",
+    "primaryCategory": "Happiness",
+    "categories": [
+      "Happiness"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "gratitude-0001",
+    "text": "Somewhere in your day there may be a small kindness worth keeping.",
+    "primaryCategory": "Gratitude",
+    "categories": [
+      "Gratitude"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "gratitude-0002",
+    "text": "Think of a place where somebody knows how you take your tea.",
+    "primaryCategory": "Gratitude",
+    "categories": [
+      "Gratitude"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "gratitude-0003",
+    "text": "Tell someone which ordinary thing they did made your day easier.",
+    "primaryCategory": "Gratitude",
+    "categories": [
+      "Gratitude"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "relationships-0001",
+    "text": "You are allowed to ask for company without having a story to tell.",
+    "primaryCategory": "Relationships",
+    "categories": [
+      "Relationships"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "relationships-0002",
+    "text": "A little silence together can be its own kind of welcome.",
+    "primaryCategory": "Relationships",
+    "categories": [
+      "Relationships"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "relationships-0003",
+    "text": "Reach out while the memory that made you smile is still fresh.",
+    "primaryCategory": "Relationships",
+    "categories": [
+      "Relationships"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "academic-motivation-0001",
+    "text": "A page full of questions is evidence of attention.",
+    "primaryCategory": "Academic motivation",
+    "categories": [
+      "Academic motivation"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "academic-motivation-0002",
+    "text": "The part you keep rereading might need a different example.",
+    "primaryCategory": "Academic motivation",
+    "categories": [
+      "Academic motivation"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "academic-motivation-0003",
+    "text": "Close the book and explain one idea in your own words.",
+    "primaryCategory": "Academic motivation",
+    "categories": [
+      "Academic motivation"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "fitness-0001",
+    "text": "Rest belongs in the story of how you got stronger.",
+    "primaryCategory": "Fitness",
+    "categories": [
+      "Fitness"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "fitness-0002",
+    "text": "A slower pace can make room for a longer conversation.",
+    "primaryCategory": "Fitness",
+    "categories": [
+      "Fitness"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "fitness-0003",
+    "text": "Find a way to move that you would choose again tomorrow.",
+    "primaryCategory": "Fitness",
+    "categories": [
+      "Fitness"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "difficult-days-0001",
+    "text": "It is enough to take care of the next ordinary thing.",
+    "primaryCategory": "Difficult days",
+    "categories": [
+      "Difficult days"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "difficult-days-0002",
+    "text": "Some days the brave part is letting someone else carry the bags.",
+    "primaryCategory": "Difficult days",
+    "categories": [
+      "Difficult days"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "difficult-days-0003",
+    "text": "Give yourself permission to make dinner very simple tonight.",
+    "primaryCategory": "Difficult days",
+    "categories": [
+      "Difficult days"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [],
+    "author": null
+  },
+  {
+    "id": "morning-encouragement-0001",
+    "text": "You have time to notice the light before you look at the list.",
+    "primaryCategory": "Morning encouragement",
+    "categories": [
+      "Morning encouragement"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [
+      "morning"
+    ],
+    "author": null
+  },
+  {
+    "id": "morning-encouragement-0002",
+    "text": "The first hour does not get to decide the whole day.",
+    "primaryCategory": "Morning encouragement",
+    "categories": [
+      "Morning encouragement"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [
+      "morning"
+    ],
+    "author": null
+  },
+  {
+    "id": "morning-encouragement-0003",
+    "text": "Choose one thing you would like to make easier by noon.",
+    "primaryCategory": "Morning encouragement",
+    "categories": [
+      "Morning encouragement"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [
+      "morning"
+    ],
+    "author": null
+  },
+  {
+    "id": "evening-reflection-0001",
+    "text": "You can put the unfinished parts of today down for the night.",
+    "primaryCategory": "Evening reflection",
+    "categories": [
+      "Evening reflection"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [
+      "evening"
+    ],
+    "author": null
+  },
+  {
+    "id": "evening-reflection-0002",
+    "text": "Remember one moment today when you were kinder than you had to be.",
+    "primaryCategory": "Evening reflection",
+    "categories": [
+      "Evening reflection"
+    ],
+    "tone": "Gentle",
+    "timeOfDay": [
+      "evening"
+    ],
+    "author": null
+  },
+  {
+    "id": "evening-reflection-0003",
+    "text": "Let tomorrow have a blank page of its own.",
+    "primaryCategory": "Evening reflection",
+    "categories": [
+      "Evening reflection"
+    ],
+    "tone": "Energizing",
+    "timeOfDay": [
+      "evening"
+    ],
+    "author": null
+  }
+]

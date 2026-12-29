@@ -1,0 +1,45 @@
+name: YoursTruly
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  SWIFT_VERSION: "5.0"
+  TARGETED_DEVICE_FAMILY: "1"
+  GENERATE_INFOPLIST_FILE: YES
+targets:
+  YoursTruly:
+    type: application
+    platform: iOS
+    sources: [YoursTruly]
+    settings:
+      DEVELOPMENT_TEAM: DY9DQ262AY
+      PRODUCT_BUNDLE_IDENTIFIER: local.yourstruly.ios
+      INFOPLIST_KEY_CFBundleDisplayName: Yours Truly
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+      MARKETING_VERSION: 0.1.0
+      CURRENT_PROJECT_VERSION: 1
+  YoursTrulyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: local.yourstruly.tests
+    dependencies:
+      - target: YoursTruly
+  YoursTrulyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: local.yourstruly.uitests
+    dependencies:
+      - target: YoursTruly
+schemes:
+  YoursTruly:
+    build:
+      targets:
+        YoursTruly: all
+    test:
+      targets: [YoursTrulyTests, YoursTrulyUITests]
